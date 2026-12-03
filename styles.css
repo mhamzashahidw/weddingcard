@@ -1232,36 +1232,300 @@ body:not(.state-envelope) .floating-controls {
   color: var(--gold-deep);
 }
 
-.venue-copy-mini {
+.venue-quick-actions {
   margin-top: auto;
-  padding: 7px 14px;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.v-act-btn {
+  padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid rgba(185, 139, 68, 0.55);
   background: #fdf9f3;
   color: var(--gold-deep);
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.venue-copy-mini:hover {
+.v-act-btn:hover {
   background: var(--gold);
   color: #ffffff;
 }
 
+.bottom-info-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  max-width: 820px;
+  margin: 0 auto 22px;
+  align-items: stretch;
+}
+
 .gift-note-card {
-  max-width: 620px;
-  margin: 0 auto 24px;
   padding: 16px 20px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fffdf9;
   border: 1px solid #eadfd2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .gift-note-card h4 { font-size: 1rem; color: var(--gold-deep); margin-bottom: 4px; }
 .gift-note-card p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.45; }
+
+.pdf-qr-card {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid #e6d8c7;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.qr-svg-wrap {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  background: #ffffff;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #eadfd2;
+}
+
+.qr-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-meta strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.qr-meta span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  word-break: break-all;
+}
+
+/* Discreet Footer Dot & Password-Protected Host Admin Modal */
+.admin-dot {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  color: rgba(120, 103, 88, 0.42);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.admin-dot:hover {
+  color: var(--gold-deep);
+  transform: scale(1.25);
+}
+
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.admin-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 24, 16, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.admin-modal-card {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 92vw);
+  padding: 28px 24px 24px;
+  border-radius: 20px;
+  background: #fffdf9;
+  border: 1.5px solid rgba(185, 139, 68, 0.55);
+  box-shadow: 0 26px 64px rgba(28, 18, 10, 0.35);
+  text-align: center;
+}
+
+.admin-close-x {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: none;
+  background: none;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.admin-modal-card h3 {
+  font-size: 1.45rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.admin-sub {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.admin-lock-view,
+.admin-panel-view {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-lock-view input,
+.admin-panel-view input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #dac8b4;
+  background: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.admin-error {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #a62b2b;
+}
+
+.generated-link-preview {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f6ede1;
+  border: 1px solid #e3d2bd;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--gold-deep);
+  word-break: break-all;
+}
+
+.admin-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.admin-wa-btn {
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Guest Personalization, Sub-Timings, Today Badge & Urdu Mode */
+.is-hidden { display: none !important; }
+
+.guest-pill {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px solid rgba(185, 139, 68, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+}
+
+.guest-welcome-banner {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #f6ede1;
+  border: 1px solid rgba(185, 139, 68, 0.45);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.today-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d4af54, #9f6d24);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  box-shadow: 0 4px 14px rgba(185, 139, 68, 0.35);
+}
+
+.is-today {
+  border-color: var(--gold) !important;
+  box-shadow: 0 18px 46px rgba(185, 139, 68, 0.22) !important;
+}
+
+.milestone-list {
+  list-style: none;
+  margin: 8px 0 10px;
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.milestone-list li::before {
+  content: "• ";
+  color: var(--gold);
+  font-weight: 700;
+}
+
+body.lang-ur .invitation-body,
+body.lang-ur .hero-content {
+  font-family: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Traditional Arabic", "Segoe UI", serif;
+}
+
+body.lang-ur .welcome-section,
+body.lang-ur .timeline-section,
+body.lang-ur .ceremony-page-inner,
+body.lang-ur .location-section {
+  direction: rtl;
+}
+
+body.lang-ur .family-split-card,
+body.lang-ur .ecard-overlay {
+  direction: ltr;
+}
 
 .utility-actions {
   display: flex;
@@ -1335,6 +1599,7 @@ body:not(.state-envelope) .floating-controls {
 
 @media (max-width: 860px) {
   .venues-three-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto 20px; }
+  .bottom-info-row { grid-template-columns: 1fr; max-width: 480px; }
 }
 
 @media (max-width: 720px) {
@@ -1505,14 +1770,29 @@ body:not(.state-envelope) .floating-controls {
   .venue-day-addr { font-size: 8pt !important; }
   .venue-day-meta { font-size: 7.5pt !important; }
 
-  .gift-note-card {
-    margin: 0 auto 5mm !important;
-    padding: 3.5mm 5mm !important;
+  .bottom-info-row {
+    grid-template-columns: 1.4fr 1fr !important;
+    gap: 4mm !important;
+    margin: 0 auto 4mm !important;
   }
 
+  .gift-note-card,
+  .pdf-qr-card {
+    padding: 3mm 4mm !important;
+    box-shadow: none !important;
+  }
+
+  .qr-svg-wrap {
+    width: 18mm !important;
+    height: 18mm !important;
+  }
+
+  .qr-meta strong { font-size: 8.5pt !important; }
+  .qr-meta span { font-size: 6.5pt !important; }
+
   .site-footer {
-    margin-top: 4mm !important;
-    padding: 4mm 2mm 0 !important;
+    margin-top: 3mm !important;
+    padding: 3mm 2mm 0 !important;
     font-size: 8.5pt !important;
   }
 }

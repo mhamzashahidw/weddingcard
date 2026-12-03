@@ -1,13 +1,15 @@
-const CACHE_NAME = "wedding-card-dec2026-v3";
+const CACHE_NAME = "wedding-card-dec2026-v8";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./script.js",
-  "./assets/hero-terrace.jpg",
-  "./assets/mehndi-card.jpg",
-  "./assets/barat-card.jpg",
-  "./assets/walima-card.jpg"
+  "./manifest.json",
+  "./icon.svg",
+  "./hero-terrace.jpg",
+  "./mehndi-card.jpg",
+  "./barat-card.jpg",
+  "./walima-card.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -30,21 +32,20 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-First: always fetch latest updates when online, fall back to cache when offline
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((response) => {
-          if (!response || response.status !== 200 || response.type !== "basic") {
-            return response;
-          }
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === "basic") {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return response;
-        })
-        .catch(() => caches.match("./index.html"));
-    })
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
+      )
   );
 });

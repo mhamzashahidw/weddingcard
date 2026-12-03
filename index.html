@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fbf8f4" />
   <title>Wedding Invitation — 25, 26 &amp; 27 December 2026</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="state-envelope">
@@ -78,8 +80,9 @@
         <div class="pocket-fold-left"></div>
         <div class="pocket-fold-right"></div>
         <div class="pocket-fold-bottom">
-          <p class="env-invited-text">YOU ARE INVITED</p>
-          <p class="env-date-sub">25 • 26 • 27 DECEMBER 2026</p>
+          <p id="env-guest-pill" class="guest-pill is-hidden"></p>
+          <p class="env-invited-text" data-i18n="envInvited">YOU ARE INVITED</p>
+          <p class="env-date-sub" data-i18n="envDateSub">25 • 26 • 27 DECEMBER 2026</p>
         </div>
       </div>
 
@@ -92,7 +95,7 @@
         <span class="seal-ring"></span>
         <span class="seal-body">
           <span class="seal-inner-ring">
-            <span class="seal-text">Tap<br/>to<br/>Open</span>
+            <span class="seal-text" data-i18n-html="tapOpen">Tap<br/>to<br/>Open</span>
           </span>
         </span>
       </button>
@@ -127,28 +130,35 @@
     </div>
 
     <div class="hero-content">
-      <p class="hero-eyebrow">WITH THE BLESSINGS OF OUR ELDERS &amp; FAMILIES</p>
+      <p id="hero-guest-pill" class="guest-pill hero-guest is-hidden"></p>
+      <p class="hero-eyebrow" data-i18n="heroEyebrow">WITH THE BLESSINGS OF OUR ELDERS &amp; FAMILIES</p>
       <h1 class="hero-couple">
         <span id="hero-groom">[Groom Name]</span>
         <span class="hero-amp">&amp;</span>
         <span id="hero-bride">[Bride Name]</span>
       </h1>
-      <p class="hero-dates-line">25 MEHNDI • 26 BARAT • 27 WALIMA • DECEMBER 2026</p>
+      <p class="hero-dates-line" data-i18n="heroDates">25 MEHNDI • 26 BARAT • 27 WALIMA • DECEMBER 2026</p>
 
       <div class="hero-actions">
         <a href="#invitation-body" id="explore-btn" class="explore-btn">
-          <span>EXPLORE</span>
+          <span data-i18n="exploreBtn">EXPLORE</span>
           <span class="explore-arrow">↓</span>
         </a>
       </div>
     </div>
 
     <div class="floating-controls no-print">
+      <button id="lang-toggle" class="mini-pill" type="button" title="Switch English / Urdu">
+        اردو / EN
+      </button>
+      <button id="install-app-btn" class="mini-pill is-hidden" type="button" title="Install offline app">
+        ⊕ Install App
+      </button>
       <button id="download-pdf-top" class="mini-pill mini-pill-gold" type="button" title="Download whole card as PDF">
-        ⤓ Download Card (PDF)
+        <span data-i18n="downloadPdfShort">⤓ Download Card (PDF)</span>
       </button>
       <button id="replay-intro-btn" class="mini-pill" type="button" title="Replay Envelope & Curtains Intro">
-        ↻ Replay
+        <span data-i18n="replayBtn">↻ Replay</span>
       </button>
     </div>
   </section>
@@ -162,29 +172,30 @@
     <section class="section-block welcome-section print-page reveal-on-scroll">
       <div class="container narrow">
         <p class="bismillah-ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-        <p class="bismillah-en">In the name of Allah, the Most Gracious, the Most Merciful</p>
+        <p class="bismillah-en" data-i18n="bismillahTrans">In the name of Allah, the Most Gracious, the Most Merciful</p>
 
         <div class="delicate-rule"><span>✦</span></div>
 
-        <p class="welcome-kicker">WE ARE HONORED TO WELCOME YOU TO THE</p>
-        <h2 class="welcome-title">Wedding Celebration</h2>
-        <p class="welcome-of">of</p>
+        <p id="welcome-guest-line" class="guest-welcome-banner is-hidden"></p>
+        <p class="welcome-kicker" data-i18n="welcomeKicker">WE ARE HONORED TO WELCOME YOU TO THE</p>
+        <h2 class="welcome-title" data-i18n="welcomeTitle">Wedding Celebration</h2>
+        <p class="welcome-of" data-i18n="welcomeOf">of</p>
         <h3 class="welcome-names">
           <span id="w-groom">[Groom Name]</span> &amp; <span id="w-bride">[Bride Name]</span>
         </h3>
         <p class="welcome-parents" id="w-parents">
           Beloved Son of Mr. &amp; Mrs. [Father's Name] &nbsp;|&nbsp; Daughter of Mr. &amp; Mrs. [Bride's Father Name]
         </p>
-        <p class="welcome-copy">
+        <p class="welcome-copy" data-i18n="welcomeCopy">
           As they begin their journey together in faith, love, and harmony, we humbly request your gracious presence and heartfelt prayers across three joyful days.
         </p>
 
         <div class="welcome-date-summary">
-          <span>25 Dec • Mehndi</span>
+          <span data-i18n="sumMehndi">25 Dec • Mehndi</span>
           <em>✦</em>
-          <span>26 Dec • Barat</span>
+          <span data-i18n="sumBarat">26 Dec • Barat</span>
           <em>✦</em>
-          <span>27 Dec • Walima</span>
+          <span data-i18n="sumWalima">27 Dec • Walima</span>
         </div>
       </div>
     </section>
@@ -192,20 +203,20 @@
     <!-- SCRATCH TO REVEAL (Hidden in PDF Print) -->
     <section class="section-block scratch-section no-print reveal-on-scroll">
       <div class="container narrow">
-        <span class="mini-eyebrow">A GIFT AWAITS</span>
-        <h2 class="section-title">Scratch to Reveal</h2>
+        <span class="mini-eyebrow" data-i18n="giftAwaits">A GIFT AWAITS</span>
+        <h2 class="section-title" data-i18n="scratchTitle">Scratch to Reveal</h2>
 
         <div class="scratch-card-frame">
           <div class="scratch-underlay">
-            <span class="reveal-tag">SAVE THE DATES</span>
+            <span class="reveal-tag" data-i18n="saveDatesTag">SAVE THE DATES</span>
             <p class="reveal-dates">25 • 26 • 27</p>
-            <p class="reveal-month">DECEMBER 2026</p>
-            <p class="reveal-events">Mehndi &nbsp;•&nbsp; Barat &nbsp;•&nbsp; Walima</p>
+            <p class="reveal-month" data-i18n="dec2026">DECEMBER 2026</p>
+            <p class="reveal-events" data-i18n="eventsSummary">Mehndi &nbsp;•&nbsp; Barat &nbsp;•&nbsp; Walima</p>
           </div>
           <canvas id="scratch-canvas" class="scratch-canvas" width="320" height="220"></canvas>
         </div>
 
-        <button id="reveal-scratch-btn" class="text-link-btn" type="button">
+        <button id="reveal-scratch-btn" class="text-link-btn" type="button" data-i18n="scratchFallback">
           Scratch above or tap here to reveal dates
         </button>
       </div>
@@ -214,15 +225,15 @@
     <!-- CONTINUOUS LIVE COUNTDOWN (Removed automatically when downloading PDF!) -->
     <section class="section-block countdown-section no-print reveal-on-scroll">
       <div class="container narrow">
-        <span class="mini-eyebrow">COUNTDOWN</span>
-        <h2 class="section-title">Remaining Time Until Celebrations</h2>
+        <span class="mini-eyebrow" data-i18n="countdownEyebrow">COUNTDOWN</span>
+        <h2 class="section-title" data-i18n="countdownTitle">Remaining Time Until Celebrations</h2>
         <p class="countdown-sub" id="countdown-status">Counting down to Friday, 25 December 2026 • 7:00 PM</p>
 
         <div class="countdown-grid" aria-live="polite">
-          <div class="cd-card"><strong id="cd-days">00</strong><span>DAYS</span></div>
-          <div class="cd-card"><strong id="cd-hours">00</strong><span>HRS</span></div>
-          <div class="cd-card"><strong id="cd-mins">00</strong><span>MINS</span></div>
-          <div class="cd-card"><strong id="cd-secs">00</strong><span>SECS</span></div>
+          <div class="cd-card"><strong id="cd-days">00</strong><span data-i18n="cdDays">DAYS</span></div>
+          <div class="cd-card"><strong id="cd-hours">00</strong><span data-i18n="cdHrs">HRS</span></div>
+          <div class="cd-card"><strong id="cd-mins">00</strong><span data-i18n="cdMins">MINS</span></div>
+          <div class="cd-card"><strong id="cd-secs">00</strong><span data-i18n="cdSecs">SECS</span></div>
         </div>
       </div>
     </section>
@@ -230,8 +241,8 @@
     <!-- CURVED SCROLL-DRAWN PROGRAM TIMELINE -->
     <section class="section-block timeline-section print-page reveal-on-scroll" id="program-timeline">
       <div class="container">
-        <span class="mini-eyebrow">THREE DAYS OF CELEBRATION</span>
-        <h2 class="section-title">Program Timeline</h2>
+        <span class="mini-eyebrow" data-i18n="timelineEyebrow">THREE DAYS OF CELEBRATION</span>
+        <h2 class="section-title" data-i18n="timelineTitle">Program Timeline</h2>
 
         <div class="curved-timeline">
           <svg class="timeline-curve-svg no-print" viewBox="0 0 400 540" preserveAspectRatio="none" aria-hidden="true">
@@ -241,34 +252,37 @@
 
           <div class="tl-node tl-left reveal-on-scroll">
             <span class="tl-dot no-print">✦</span>
-            <div class="tl-card">
-              <span class="tl-date-pill">FRIDAY • 25 DEC 2026</span>
-              <h3>Mehndi Celebration</h3>
+            <div class="tl-card" data-day-card="mehndi">
+              <span class="today-badge is-hidden" id="today-tl-mehndi" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+              <span class="tl-date-pill" data-i18n="mehndiPill">FRIDAY • 25 DEC 2026</span>
+              <h3 data-i18n="mehndiTitle">Mehndi Celebration</h3>
               <p class="tl-time" id="tl-mehndi-time">7:00 PM Onwards</p>
-              <p class="tl-desc">Rasm-e-Heena, Dholki &amp; Festive Dinner</p>
-              <a href="#page-mehndi" class="tl-jump no-print">Go to Mehndi Page →</a>
+              <ul class="milestone-list" id="tl-m-milestones"></ul>
+              <a href="#page-mehndi" class="tl-jump no-print" data-i18n="gotoMehndi">Go to Mehndi Page →</a>
             </div>
           </div>
 
           <div class="tl-node tl-right reveal-on-scroll">
             <span class="tl-dot no-print">✦</span>
-            <div class="tl-card">
-              <span class="tl-date-pill">SATURDAY • 26 DEC 2026</span>
-              <h3>Barat &amp; Nikah</h3>
+            <div class="tl-card" data-day-card="barat">
+              <span class="today-badge is-hidden" id="today-tl-barat" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+              <span class="tl-date-pill" data-i18n="baratPill">SATURDAY • 26 DEC 2026</span>
+              <h3 data-i18n="baratTitle">Barat &amp; Nikah</h3>
               <p class="tl-time" id="tl-barat-time">Reception 7:30 PM • Dinner 8:30 PM</p>
-              <p class="tl-desc">Istiqbal-e-Barat, Nikah, Dinner &amp; Rukhsati</p>
-              <a href="#page-barat" class="tl-jump no-print">Go to Barat Page →</a>
+              <ul class="milestone-list" id="tl-b-milestones"></ul>
+              <a href="#page-barat" class="tl-jump no-print" data-i18n="gotoBarat">Go to Barat Page →</a>
             </div>
           </div>
 
           <div class="tl-node tl-left reveal-on-scroll">
             <span class="tl-dot no-print">✦</span>
-            <div class="tl-card">
-              <span class="tl-date-pill">SUNDAY • 27 DEC 2026</span>
-              <h3>Walima Reception</h3>
+            <div class="tl-card" data-day-card="walima">
+              <span class="today-badge is-hidden" id="today-tl-walima" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+              <span class="tl-date-pill" data-i18n="walimaPill">SUNDAY • 27 DEC 2026</span>
+              <h3 data-i18n="walimaTitle">Walima Reception</h3>
               <p class="tl-time" id="tl-walima-time">1:30 PM Onwards</p>
-              <p class="tl-desc">Grand Sunnat-e-Walima Feast &amp; Prayers</p>
-              <a href="#page-walima" class="tl-jump no-print">Go to Walima Page →</a>
+              <ul class="milestone-list" id="tl-w-milestones"></ul>
+              <a href="#page-walima" class="tl-jump no-print" data-i18n="gotoWalima">Go to Walima Page →</a>
             </div>
           </div>
         </div>
@@ -278,15 +292,15 @@
     <!-- =========================================================
          DEDICATED SPECIAL PAGE 1: MEHNDI (WITH ANIMATED CURTAINS)
          ========================================================= -->
-    <section id="page-mehndi" class="ceremony-special-page print-page reveal-on-scroll">
-      <!-- Animated Silk Curtains on This Page -->
+    <section id="page-mehndi" class="ceremony-special-page print-page reveal-on-scroll" data-day-card="mehndi">
       <div class="page-curtain page-curtain-left no-print" aria-hidden="true"></div>
       <div class="page-curtain page-curtain-right no-print" aria-hidden="true"></div>
 
       <div class="container narrow ceremony-page-inner">
-        <span class="mini-eyebrow">DAY ONE • FRIDAY, 25 DECEMBER 2026</span>
-        <h2 class="section-title">Mehndi Ceremony</h2>
-        <p class="ceremony-subtitle">Colors, Joy &amp; Rasm-e-Heena</p>
+        <span class="today-badge is-hidden" id="today-page-mehndi" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+        <span class="mini-eyebrow" data-i18n="dayOneEyebrow">DAY ONE • FRIDAY, 25 DECEMBER 2026</span>
+        <h2 class="section-title" data-i18n="mehndiPageTitle">Mehndi Ceremony</h2>
+        <p class="ceremony-subtitle" data-i18n="mehndiSub">Colors, Joy &amp; Rasm-e-Heena</p>
 
         <article class="ecard ecard-mehndi">
           <img src="mehndi-card.jpg" alt="Mehndi card with bride in yellow-green lehenga and groom in shalwar kameez with olive prince coat" class="ecard-bg" />
@@ -318,14 +332,15 @@
     <!-- =========================================================
          DEDICATED SPECIAL PAGE 2: BARAT (WITH ANIMATED CURTAINS)
          ========================================================= -->
-    <section id="page-barat" class="ceremony-special-page print-page reveal-on-scroll">
+    <section id="page-barat" class="ceremony-special-page print-page reveal-on-scroll" data-day-card="barat">
       <div class="page-curtain page-curtain-left no-print" aria-hidden="true"></div>
       <div class="page-curtain page-curtain-right no-print" aria-hidden="true"></div>
 
       <div class="container narrow ceremony-page-inner">
-        <span class="mini-eyebrow">DAY TWO • SATURDAY, 26 DECEMBER 2026</span>
-        <h2 class="section-title">Barat &amp; Nikah</h2>
-        <p class="ceremony-subtitle">Sacred Union, Dinner &amp; Rukhsati</p>
+        <span class="today-badge is-hidden" id="today-page-barat" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+        <span class="mini-eyebrow" data-i18n="dayTwoEyebrow">DAY TWO • SATURDAY, 26 DECEMBER 2026</span>
+        <h2 class="section-title" data-i18n="baratPageTitle">Barat &amp; Nikah</h2>
+        <p class="ceremony-subtitle" data-i18n="baratSub">Sacred Union, Dinner &amp; Rukhsati</p>
 
         <article class="ecard ecard-barat">
           <img src="barat-card.jpg" alt="Barat card with bride in red lehenga and groom in ivory-gold sherwani" class="ecard-bg" />
@@ -355,16 +370,17 @@
     </section>
 
     <!-- =========================================================
-         DEDICATED SPECIAL PAGE 3: WALIMA (MATCHING PAINTERLY COUPLE + ANIMATED CURTAINS)
+         DEDICATED SPECIAL PAGE 3: WALIMA (WITH ANIMATED CURTAINS)
          ========================================================= -->
-    <section id="page-walima" class="ceremony-special-page print-page reveal-on-scroll">
+    <section id="page-walima" class="ceremony-special-page print-page reveal-on-scroll" data-day-card="walima">
       <div class="page-curtain page-curtain-left no-print" aria-hidden="true"></div>
       <div class="page-curtain page-curtain-right no-print" aria-hidden="true"></div>
 
       <div class="container narrow ceremony-page-inner">
-        <span class="mini-eyebrow">DAY THREE • SUNDAY, 27 DECEMBER 2026</span>
-        <h2 class="section-title">Walima Reception</h2>
-        <p class="ceremony-subtitle">Sunnat-e-Walima &amp; Warm Hospitality</p>
+        <span class="today-badge is-hidden" id="today-page-walima" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+        <span class="mini-eyebrow" data-i18n="dayThreeEyebrow">DAY THREE • SUNDAY, 27 DECEMBER 2026</span>
+        <h2 class="section-title" data-i18n="walimaPageTitle">Walima Reception</h2>
+        <p class="ceremony-subtitle" data-i18n="walimaSub">Sunnat-e-Walima &amp; Warm Hospitality</p>
 
         <article class="ecard ecard-walima">
           <img src="walima-card.jpg" alt="Walima card with bride in light pastel lehenga and groom in blue two-piece suit" class="ecard-bg" />
@@ -398,15 +414,15 @@
          ========================================================= -->
     <section class="section-block family-section print-page reveal-on-scroll" id="family-section">
       <div class="container">
-        <span class="mini-eyebrow">WITH BEST COMPLIMENTS &amp; WARM REGARDS</span>
-        <h2 class="section-title">Awaiting Your Gracious Presence</h2>
+        <span class="mini-eyebrow" data-i18n="familyEyebrow">WITH BEST COMPLIMENTS &amp; WARM REGARDS</span>
+        <h2 class="section-title" data-i18n="familyTitle">Awaiting Your Gracious Presence</h2>
 
         <div class="family-split-card">
           <div class="family-col family-col-left">
             <div class="fam-head">
               <span class="fam-orn">❦</span>
-              <h3>Father &amp; Father's Cousins</h3>
-              <p>R.S.V.P. • Elders &amp; Uncles</p>
+              <h3 data-i18n="fatherColTitle">Father &amp; Father's Cousins</h3>
+              <p data-i18n="fatherColTag">R.S.V.P. • Elders &amp; Uncles</p>
             </div>
             <ul class="fam-list" id="fam-father-list"></ul>
           </div>
@@ -420,24 +436,24 @@
           <div class="family-col family-col-right">
             <div class="fam-head">
               <span class="fam-orn">❦</span>
-              <h3>Brothers &amp; Cousins</h3>
-              <p>With Love &amp; Warm Welcome</p>
+              <h3 data-i18n="brotherColTitle">Brothers &amp; Cousins</h3>
+              <p data-i18n="brotherColTag">With Love &amp; Warm Welcome</p>
             </div>
             <ul class="fam-list" id="fam-brother-list"></ul>
           </div>
         </div>
 
-        <p class="family-closing">&amp; All Respected Relatives, Elders &amp; Friends</p>
+        <p class="family-closing" data-i18n="familyClosing">&amp; All Respected Relatives, Elders &amp; Friends</p>
       </div>
     </section>
 
     <!-- =========================================================
-         VENUE, COURTESY NOTES & DOWNLOAD WHOLE CARD AS PDF
+         SEPARATE 3-DAY VENUES, MAPS/CALL/WHATSAPP, QR IN PDF & ACTIONS
          ========================================================= -->
     <section class="section-block location-section print-page reveal-on-scroll">
       <div class="container">
-        <span class="mini-eyebrow">LOCATIONS &amp; SAVE THE DATES</span>
-        <h2 class="section-title">Venues &amp; Directions</h2>
+        <span class="mini-eyebrow" data-i18n="locationsEyebrow">LOCATIONS &amp; SAVE THE DATES</span>
+        <h2 class="section-title" data-i18n="locationsTitle">Venues &amp; Directions</h2>
 
         <div class="palace-silhouette" aria-hidden="true">
           <svg viewBox="0 0 360 150" fill="none">
@@ -451,65 +467,135 @@
           </svg>
         </div>
 
-        <!-- Separate Venue & Directions Card for Each of the 3 Days -->
         <div class="venues-three-grid">
           <!-- Day 1: Mehndi Venue -->
-          <article class="venue-day-card">
-            <span class="venue-day-badge">25 DEC 2026 • MEHNDI</span>
+          <article class="venue-day-card" data-day-card="mehndi">
+            <span class="today-badge is-hidden" id="today-loc-mehndi" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+            <span class="venue-day-badge" data-i18n="mehndiVenueBadge">25 DEC 2026 • MEHNDI</span>
             <h3 id="loc-m-venue">[Mehndi Lawn / Residence]</h3>
             <p class="venue-day-addr" id="loc-m-address">[Mehndi Street / Sector, City Name]</p>
-            <p class="venue-day-meta"><strong>Time:</strong> <span id="loc-m-time">7:00 PM Onwards</span></p>
-            <p class="venue-day-meta"><strong>Dress Code:</strong> <span id="loc-m-dress">Yellow &amp; Green</span></p>
-            <p class="venue-day-meta"><strong>Contact:</strong> <span id="loc-m-contact">+92 300 0000000</span></p>
-            <button class="venue-copy-mini no-print" data-copy-day="mehndi" type="button">Copy Mehndi Address</button>
+            <p class="venue-day-meta"><strong data-i18n="lblTime">Time:</strong> <span id="loc-m-time">7:00 PM Onwards</span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblSchedule">Schedule:</strong> <span id="loc-m-schedule"></span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblDress">Dress Code:</strong> <span id="loc-m-dress">Yellow &amp; Green</span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblContact">Contact:</strong> <span id="loc-m-contact">+92 300 0000000</span></p>
+            <div class="venue-quick-actions no-print">
+              <a id="map-m-btn" class="v-act-btn" href="#" target="_blank" rel="noopener">📍 Maps</a>
+              <a id="call-m-btn" class="v-act-btn" href="#">📞 Call</a>
+              <a id="wa-m-btn" class="v-act-btn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <button class="v-act-btn" data-copy-day="mehndi" type="button">⧉ Copy</button>
+            </div>
           </article>
 
           <!-- Day 2: Barat Venue -->
-          <article class="venue-day-card">
-            <span class="venue-day-badge">26 DEC 2026 • BARAT</span>
+          <article class="venue-day-card" data-day-card="barat">
+            <span class="today-badge is-hidden" id="today-loc-barat" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+            <span class="venue-day-badge" data-i18n="baratVenueBadge">26 DEC 2026 • BARAT</span>
             <h3 id="loc-b-venue">[Royal Grand Marquee]</h3>
             <p class="venue-day-addr" id="loc-b-address">[Main Boulevard, Phase / Area, City Name]</p>
-            <p class="venue-day-meta"><strong>Time:</strong> <span id="loc-b-time">Reception 7:30 PM • Dinner 8:30 PM</span></p>
-            <p class="venue-day-meta"><strong>Dress Code:</strong> <span id="loc-b-dress">Traditional Formal</span></p>
-            <p class="venue-day-meta"><strong>Contact:</strong> <span id="loc-b-contact">+92 300 0000000</span></p>
-            <button class="venue-copy-mini no-print" data-copy-day="barat" type="button">Copy Barat Address</button>
+            <p class="venue-day-meta"><strong data-i18n="lblTime">Time:</strong> <span id="loc-b-time">Reception 7:30 PM • Dinner 8:30 PM</span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblSchedule">Schedule:</strong> <span id="loc-b-schedule"></span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblDress">Dress Code:</strong> <span id="loc-b-dress">Traditional Formal</span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblContact">Contact:</strong> <span id="loc-b-contact">+92 300 0000000</span></p>
+            <div class="venue-quick-actions no-print">
+              <a id="map-b-btn" class="v-act-btn" href="#" target="_blank" rel="noopener">📍 Maps</a>
+              <a id="call-b-btn" class="v-act-btn" href="#">📞 Call</a>
+              <a id="wa-b-btn" class="v-act-btn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <button class="v-act-btn" data-copy-day="barat" type="button">⧉ Copy</button>
+            </div>
           </article>
 
           <!-- Day 3: Walima Venue -->
-          <article class="venue-day-card">
-            <span class="venue-day-badge">27 DEC 2026 • WALIMA</span>
+          <article class="venue-day-card" data-day-card="walima">
+            <span class="today-badge is-hidden" id="today-loc-walima" data-i18n="happeningToday">✦ HAPPENING TODAY</span>
+            <span class="venue-day-badge" data-i18n="walimaVenueBadge">27 DEC 2026 • WALIMA</span>
             <h3 id="loc-w-venue">[Royal Banquet Hall]</h3>
             <p class="venue-day-addr" id="loc-w-address">[Canal Road / Banquet Avenue, City Name]</p>
-            <p class="venue-day-meta"><strong>Time:</strong> <span id="loc-w-time">1:30 PM Onwards</span></p>
-            <p class="venue-day-meta"><strong>Dress Code:</strong> <span id="loc-w-dress">Pastel / Formal Suit</span></p>
-            <p class="venue-day-meta"><strong>Contact:</strong> <span id="loc-w-contact">+92 321 0000000</span></p>
-            <button class="venue-copy-mini no-print" data-copy-day="walima" type="button">Copy Walima Address</button>
+            <p class="venue-day-meta"><strong data-i18n="lblTime">Time:</strong> <span id="loc-w-time">1:30 PM Onwards</span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblSchedule">Schedule:</strong> <span id="loc-w-schedule"></span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblDress">Dress Code:</strong> <span id="loc-w-dress">Pastel / Formal Suit</span></p>
+            <p class="venue-day-meta"><strong data-i18n="lblContact">Contact:</strong> <span id="loc-w-contact">+92 321 0000000</span></p>
+            <div class="venue-quick-actions no-print">
+              <a id="map-w-btn" class="v-act-btn" href="#" target="_blank" rel="noopener">📍 Maps</a>
+              <a id="call-w-btn" class="v-act-btn" href="#">📞 Call</a>
+              <a id="wa-w-btn" class="v-act-btn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <button class="v-act-btn" data-copy-day="walima" type="button">⧉ Copy</button>
+            </div>
           </article>
         </div>
 
-        <div class="gift-note-card">
-          <h4>Gift Preference</h4>
-          <p>Kindly, no boxed gifts please — your prayers &amp; presence are our greatest gift.</p>
+        <!-- Bottom Strip: Gift Note + Offline QR Code for PDF -->
+        <div class="bottom-info-row">
+          <div class="gift-note-card">
+            <h4 data-i18n="giftPrefTitle">Gift Preference</h4>
+            <p data-i18n="giftPrefBody">Kindly, no boxed gifts please — your prayers &amp; presence are our greatest gift.</p>
+          </div>
+
+          <div class="pdf-qr-card" id="pdf-qr-card">
+            <div id="qr-svg-wrap" class="qr-svg-wrap" aria-label="QR Code to live wedding card"></div>
+            <div class="qr-meta">
+              <strong data-i18n="qrHeading">Scan for Live Card &amp; Maps</strong>
+              <span id="qr-url-caption">Open online anytime</span>
+            </div>
+          </div>
         </div>
 
         <div class="utility-actions no-print">
-          <button id="download-pdf-btn" class="btn-primary-gold" type="button">
+          <button id="download-pdf-btn" class="btn-primary-gold" type="button" data-i18n="downloadPdfBtn">
             ⤓ Download Whole Card (PDF)
           </button>
-          <button id="download-ics-btn" class="btn-outline-gold" type="button">
+          <button id="download-ics-btn" class="btn-outline-gold" type="button" data-i18n="saveCalendarBtn">
             Save Dates to Calendar (.ics)
           </button>
-          <button id="copy-address-btn" class="btn-outline-gold" type="button">
+          <button id="copy-address-btn" class="btn-outline-gold" type="button" data-i18n="copyAllVenuesBtn">
             Copy All 3 Venues
           </button>
         </div>
 
         <footer class="site-footer">
-          <p>With Love &amp; Prayers — <span id="footer-couple">[Groom Name] &amp; [Bride Name]</span> • 25, 26 &amp; 27 December 2026</p>
+          <p>
+            <span data-i18n="footerPrefix">With Love &amp; Prayers —</span>
+            <span id="footer-couple">[Groom Name] &amp; [Bride Name]</span> •
+            <span data-i18n="footerDates">25, 26 &amp; 27 December 2026</span>
+            <button id="admin-dot-trigger" class="admin-dot no-print" type="button" title="Host Panel" aria-label="Open Host Panel">•</button>
+          </p>
         </footer>
       </div>
     </section>
   </main>
+
+  <!-- Password-Protected Host Admin Modal (Hidden from public guests) -->
+  <div id="admin-modal" class="admin-modal is-hidden no-print" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="admin-modal-backdrop" id="admin-backdrop"></div>
+    <div class="admin-modal-card">
+      <button id="admin-close-btn" class="admin-close-x" type="button" aria-label="Close">✕</button>
+
+      <!-- Step 1: Password Gate -->
+      <form id="admin-lock-view" class="admin-lock-view">
+        <span class="mini-eyebrow">HOST ACCESS ONLY</span>
+        <h3 id="admin-modal-title">Host Panel</h3>
+        <p class="admin-sub">Enter host password to create personalized guest invite links.</p>
+        <input id="admin-pass-input" type="password" placeholder="Enter password" autocomplete="off" required />
+        <p id="admin-error" class="admin-error is-hidden">Incorrect password. Please try again.</p>
+        <button class="btn-primary-gold" type="submit">Unlock Panel</button>
+      </form>
+
+      <!-- Step 2: Unlocked Personalized Invite Generator -->
+      <div id="admin-panel-view" class="admin-panel-view is-hidden">
+        <span class="mini-eyebrow">HOST INVITE BUILDER</span>
+        <h3>Personalize Guest Link</h3>
+        <p class="admin-sub">Type a guest or family name to generate a custom link showing their name on the envelope &amp; welcome card.</p>
+
+        <input id="guest-link-input" type="text" placeholder="e.g. Chacha Jaan &amp; Family" />
+        <p id="generated-link-preview" class="generated-link-preview is-hidden"></p>
+
+        <div class="admin-actions">
+          <button id="copy-guest-link-btn" class="btn-primary-gold" type="button">Copy Guest Invite Link</button>
+          <a id="share-guest-wa-btn" class="btn-outline-gold admin-wa-btn" href="#" target="_blank" rel="noopener">💬 Send on WhatsApp</a>
+          <button id="admin-lock-btn" class="text-link-btn" type="button">Lock Panel</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
 

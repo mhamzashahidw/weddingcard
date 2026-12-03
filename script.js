@@ -2,6 +2,8 @@
    EASY CUSTOMIZATION CONFIG — EDIT YOUR REAL NAMES, VENUES & TIMINGS HERE
    ========================================================================== */
 const WEDDING_CONFIG = {
+  // Set your live Cloudflare Pages link here once deployed (auto-detected when online!)
+  liveUrl: "https://mubeen-weds-ismat.mhamzashahid61.workers.dev/",
   hostParents: "Mr. & Mrs. [Father's Name]",
   groomName: "[Groom Name]",
   brideName: "[Bride Name]",
@@ -15,10 +17,13 @@ const WEDDING_CONFIG = {
       endTime: "230000",
       displayTime: "7:00 PM Onwards",
       cardTime: "AT 7:00 PM",
+      milestones: ["7:00 PM Guest Arrival", "8:00 PM Rasm-e-Heena", "9:00 PM Dinner"],
       venue: "[Mehndi Lawn / Residence]",
       address: "[Mehndi Street / Sector, City Name]",
+      mapUrl: "", // Optional exact Google Maps link; if empty, auto-searches venue + address
       dressCode: "Yellow & Green",
-      contact: "+92 300 0000000"
+      contact: "+92 300 0000000",
+      whatsapp: "923000000000"
     },
     barat: {
       date: "20261226",
@@ -26,10 +31,13 @@ const WEDDING_CONFIG = {
       endTime: "233000",
       displayTime: "Reception 7:30 PM • Dinner 8:30 PM",
       cardTime: "AT 7:30 PM",
+      milestones: ["7:30 PM Istiqbal-e-Barat", "8:00 PM Nikah", "8:30 PM Dinner", "10:30 PM Rukhsati"],
       venue: "[Royal Grand Marquee]",
       address: "[Main Boulevard, Phase / Area, City Name]",
+      mapUrl: "",
       dressCode: "Traditional Formal",
-      contact: "+92 300 0000000"
+      contact: "+92 300 0000000",
+      whatsapp: "923000000000"
     },
     walima: {
       date: "20261227",
@@ -37,10 +45,13 @@ const WEDDING_CONFIG = {
       endTime: "173000",
       displayTime: "1:30 PM Onwards",
       cardTime: "AT 1:30 PM",
+      milestones: ["1:30 PM Guest Arrival", "2:15 PM Sunnat-e-Walima Feast", "4:00 PM Duas & Farewell"],
       venue: "[Royal Banquet Hall]",
       address: "[Canal Road / Banquet Avenue, City Name]",
+      mapUrl: "",
       dressCode: "Pastel / Formal Suit",
-      contact: "+92 321 0000000"
+      contact: "+92 321 0000000",
+      whatsapp: "923210000000"
     }
   },
 
@@ -66,7 +77,493 @@ const WEDDING_CONFIG = {
 };
 
 /* ==========================================================================
-   HYDRATE ALL SECTIONS & ALL 3 SPECIAL CEREMONY PAGES FROM CONFIG
+   ENGLISH & URDU TRANSLATIONS (TOGGLE ANYTIME)
+   ========================================================================== */
+const I18N = {
+  en: {
+    envInvited: "YOU ARE INVITED",
+    envDateSub: "25 • 26 • 27 DECEMBER 2026",
+    tapOpen: "Tap<br/>to<br/>Open",
+    heroEyebrow: "WITH THE BLESSINGS OF OUR ELDERS & FAMILIES",
+    heroDates: "25 MEHNDI • 26 BARAT • 27 WALIMA • DECEMBER 2026",
+    exploreBtn: "EXPLORE",
+    downloadPdfShort: "⤓ Download Card (PDF)",
+    replayBtn: "↻ Replay",
+    bismillahTrans: "In the name of Allah, the Most Gracious, the Most Merciful",
+    welcomeKicker: "WE ARE HONORED TO WELCOME YOU TO THE",
+    welcomeTitle: "Wedding Celebration",
+    welcomeOf: "of",
+    welcomeCopy: "As they begin their journey together in faith, love, and harmony, we humbly request your gracious presence and heartfelt prayers across three joyful days.",
+    sumMehndi: "25 Dec • Mehndi",
+    sumBarat: "26 Dec • Barat",
+    sumWalima: "27 Dec • Walima",
+    giftAwaits: "A GIFT AWAITS",
+    scratchTitle: "Scratch to Reveal",
+    saveDatesTag: "SAVE THE DATES",
+    dec2026: "DECEMBER 2026",
+    eventsSummary: "Mehndi • Barat • Walima",
+    scratchFallback: "Scratch above or tap here to reveal dates",
+    countdownEyebrow: "COUNTDOWN",
+    countdownTitle: "Remaining Time Until Celebrations",
+    cdDays: "DAYS",
+    cdHrs: "HRS",
+    cdMins: "MINS",
+    cdSecs: "SECS",
+    timelineEyebrow: "THREE DAYS OF CELEBRATION",
+    timelineTitle: "Program Timeline",
+    happeningToday: "✦ HAPPENING TODAY",
+    mehndiPill: "FRIDAY • 25 DEC 2026",
+    mehndiTitle: "Mehndi Celebration",
+    gotoMehndi: "Go to Mehndi Page →",
+    baratPill: "SATURDAY • 26 DEC 2026",
+    baratTitle: "Barat & Nikah",
+    gotoBarat: "Go to Barat Page →",
+    walimaPill: "SUNDAY • 27 DEC 2026",
+    walimaTitle: "Walima Reception",
+    gotoWalima: "Go to Walima Page →",
+    dayOneEyebrow: "DAY ONE • FRIDAY, 25 DECEMBER 2026",
+    mehndiPageTitle: "Mehndi Ceremony",
+    mehndiSub: "Colors, Joy & Rasm-e-Heena",
+    dayTwoEyebrow: "DAY TWO • SATURDAY, 26 DECEMBER 2026",
+    baratPageTitle: "Barat & Nikah",
+    baratSub: "Sacred Union, Dinner & Rukhsati",
+    dayThreeEyebrow: "DAY THREE • SUNDAY, 27 DECEMBER 2026",
+    walimaPageTitle: "Walima Reception",
+    walimaSub: "Sunnat-e-Walima & Warm Hospitality",
+    familyEyebrow: "WITH BEST COMPLIMENTS & WARM REGARDS",
+    familyTitle: "Awaiting Your Gracious Presence",
+    fatherColTitle: "Father & Father's Cousins",
+    fatherColTag: "R.S.V.P. • Elders & Uncles",
+    brotherColTitle: "Brothers & Cousins",
+    brotherColTag: "With Love & Warm Welcome",
+    familyClosing: "& All Respected Relatives, Elders & Friends",
+    locationsEyebrow: "LOCATIONS & SAVE THE DATES",
+    locationsTitle: "Venues & Directions",
+    mehndiVenueBadge: "25 DEC 2026 • MEHNDI",
+    baratVenueBadge: "26 DEC 2026 • BARAT",
+    walimaVenueBadge: "27 DEC 2026 • WALIMA",
+    lblTime: "Time:",
+    lblSchedule: "Schedule:",
+    lblDress: "Dress Code:",
+    lblContact: "Contact:",
+    giftPrefTitle: "Gift Preference",
+    giftPrefBody: "Kindly, no boxed gifts please — your prayers & presence are our greatest gift.",
+    qrHeading: "Scan for Live Card & Maps",
+    downloadPdfBtn: "⤓ Download Whole Card (PDF)",
+    saveCalendarBtn: "Save Dates to Calendar (.ics)",
+    copyAllVenuesBtn: "Copy All 3 Venues",
+    footerPrefix: "With Love & Prayers —",
+    footerDates: "25, 26 & 27 December 2026"
+  },
+  ur: {
+    envInvited: "آپ کو پُرخلوص دعوت دی جاتی ہے",
+    envDateSub: "25 • 26 • 27 دسمبر 2026",
+    tapOpen: "کھولنے<br/>کے لیے<br/>ٹیپ کریں",
+    heroEyebrow: "بزرگوں کی دعاؤں اور خاندان کی نیک تمناؤں کے ساتھ",
+    heroDates: "25 مہندی • 26 بارات • 27 ولیمہ • دسمبر 2026",
+    exploreBtn: "دعوت نامہ دیکھیں",
+    downloadPdfShort: "⤓ کارڈ ڈاؤن لوڈ (PDF)",
+    replayBtn: "↻ دوبارہ دیکھیں",
+    bismillahTrans: "شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے",
+    welcomeKicker: "ہم آپ کو دل کی گہرائیوں سے خوش آمدید کہتے ہیں",
+    welcomeTitle: "تقریبِ شادی",
+    welcomeOf: "بموقع",
+    welcomeCopy: "ہم آپ کی باوقار شرکت اور دعاؤں کی پُرخلوص درخواست کرتے ہیں تاکہ ان تینوں بابرکت دنوں کی خوشیاں آپ کی آمد سے دوبالا ہو جائیں۔",
+    sumMehndi: "25 دسمبر • مہندی",
+    sumBarat: "26 دسمبر • بارات",
+    sumWalima: "27 دسمبر • ولیمہ",
+    giftAwaits: "ایک خاص تحفہ",
+    scratchTitle: "تاریخ دیکھنے کے لیے کھرچیں",
+    saveDatesTag: "تاریخیں محفوظ کریں",
+    dec2026: "دسمبر 2026",
+    eventsSummary: "مہندی • بارات • ولیمہ",
+    scratchFallback: "تاریخیں دیکھنے کے لیے یہاں ٹیپ کریں",
+    countdownEyebrow: "الٹی گنتی",
+    countdownTitle: "تقریبات میں باقی وقت",
+    cdDays: "دن",
+    cdHrs: "گھنٹے",
+    cdMins: "منٹ",
+    cdSecs: "سیکنڈ",
+    timelineEyebrow: "تین روزہ تقریبات",
+    timelineTitle: "پروگرام کا شیڈول",
+    happeningToday: "✦ آج کی تقریب",
+    mehndiPill: "جمعہ • 25 دسمبر 2026",
+    mehndiTitle: "تقریبِ مہندی",
+    gotoMehndi: "مہندی صفحہ دیکھیں ←",
+    baratPill: "ہفتہ • 26 دسمبر 2026",
+    baratTitle: "بارات و نکاح",
+    gotoBarat: "بارات صفحہ دیکھیں ←",
+    walimaPill: "اتوار • 27 دسمبر 2026",
+    walimaTitle: "دعوتِ ولیمہ",
+    gotoWalima: "ولیمہ صفحہ دیکھیں ←",
+    dayOneEyebrow: "پہلا دن • جمعہ، 25 دسمبر 2026",
+    mehndiPageTitle: "تقریبِ مہندی",
+    mehndiSub: "رنگ، خوشیاں اور رسمِ حنا",
+    dayTwoEyebrow: "دوسرا دن • ہفتہ، 26 دسمبر 2026",
+    baratPageTitle: "بارات و نکاح",
+    baratSub: "نکاح، ضیافت اور رخصتی",
+    dayThreeEyebrow: "تیسرا دن • اتوار، 27 دسمبر 2026",
+    walimaPageTitle: "دعوتِ ولیمہ",
+    walimaSub: "سنتِ ولیمہ اور پُرخلوص میزبانی",
+    familyEyebrow: "نیک تمناؤں اور احترام کے ساتھ",
+    familyTitle: "آپ کی تشریف آوری کے منتظر",
+    fatherColTitle: "والدِ محترم اور چچا زاد / کزنز",
+    fatherColTag: "چشمِ براہ • بزرگ اور عزیز",
+    brotherColTitle: "بھائی اور کزنز",
+    brotherColTag: "پُرخلوص استقبال",
+    familyClosing: "اور تمام معزز رشتہ دار، بزرگ و احباب",
+    locationsEyebrow: "مقامات اور تاریخیں",
+    locationsTitle: "مقامات اور راستے",
+    mehndiVenueBadge: "25 دسمبر 2026 • مہندی",
+    baratVenueBadge: "26 دسمبر 2026 • بارات",
+    walimaVenueBadge: "27 دسمبر 2026 • ولیمہ",
+    lblTime: "وقت:",
+    lblSchedule: "ترتیب:",
+    lblDress: "لباس:",
+    lblContact: "رابطہ:",
+    giftPrefTitle: "تحائف سے معذرت",
+    giftPrefBody: "براہِ کرم تحائف زحمت نہ فرمائیں — آپ کی تشریف آوری اور دعائیں ہمارے لیے سب سے بڑا تحفہ ہیں۔",
+    qrHeading: "لائیو کارڈ اور نقشے کے لیے اسکین کریں",
+    downloadPdfBtn: "⤓ پورا کارڈ ڈاؤن لوڈ کریں (PDF)",
+    saveCalendarBtn: "کیلنڈر میں محفوظ کریں (.ics)",
+    copyAllVenuesBtn: "تینوں پتے کاپی کریں",
+    footerPrefix: "دعاؤں اور محبتوں کے ساتھ —",
+    footerDates: "25، 26 اور 27 دسمبر 2026"
+  }
+};
+
+let currentLang = "en";
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  const dict = I18N[lang] || I18N.en;
+  document.body.classList.toggle("lang-ur", lang === "ur");
+  document.documentElement.lang = lang === "ur" ? "ur" : "en";
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+
+  const btn = document.getElementById("lang-toggle");
+  if (btn) btn.textContent = lang === "ur" ? "English" : "اردو / EN";
+  applyGuestPersonalization();
+}
+
+/* ==========================================================================
+   1. GUEST PERSONALIZATION (?guest=Chacha+Jaan)
+   ========================================================================== */
+function getGuestName() {
+  const params = new URLSearchParams(window.location.search);
+  const raw = params.get("guest");
+  return raw ? raw.trim().slice(0, 60) : "";
+}
+
+function applyGuestPersonalization() {
+  const guest = getGuestName();
+  const envPill = document.getElementById("env-guest-pill");
+  const heroPill = document.getElementById("hero-guest-pill");
+  const welcomeLine = document.getElementById("welcome-guest-line");
+
+  if (!guest) {
+    envPill?.classList.add("is-hidden");
+    heroPill?.classList.add("is-hidden");
+    welcomeLine?.classList.add("is-hidden");
+    return;
+  }
+
+  const isUr = currentLang === "ur";
+  if (envPill) {
+    envPill.textContent = isUr ? `بنام: ${guest}` : `Warmly Inviting: ${guest}`;
+    envPill.classList.remove("is-hidden");
+  }
+  if (heroPill) {
+    heroPill.textContent = isUr ? `معزز مہمان: ${guest}` : `Honored Guest: ${guest}`;
+    heroPill.classList.remove("is-hidden");
+  }
+  if (welcomeLine) {
+    welcomeLine.textContent = isUr ? `محترم ${guest}،` : `Dear ${guest},`;
+    welcomeLine.classList.remove("is-hidden");
+  }
+}
+
+/* ==========================================================================
+   2. PURE OFFLINE QR CODE GENERATOR (VERSIONS 1-5, ECC LEVEL L, ZERO CDN)
+   ========================================================================== */
+const QRGen = (() => {
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = x;
+    GF_LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+  const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]]);
+
+  function rsGenerator(deg) {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], GF_EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecLen) {
+    const gen = rsGenerator(ecLen);
+    const res = new Array(data.length + ecLen).fill(0);
+    for (let i = 0; i < data.length; i++) res[i] = data[i];
+    for (let i = 0; i < data.length; i++) {
+      const factor = res[i];
+      if (factor !== 0) {
+        for (let j = 0; j < gen.length; j++) {
+          res[i + j] ^= gfMul(gen[j], factor);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  // Versions 1-5, Error Correction Level L (all single RS block)
+  const VERSIONS = [
+    null,
+    { size: 21, dataBytes: 19, ecBytes: 7, align: [] },
+    { size: 25, dataBytes: 34, ecBytes: 10, align: [6, 18] },
+    { size: 29, dataBytes: 55, ecBytes: 15, align: [6, 22] },
+    { size: 33, dataBytes: 80, ecBytes: 20, align: [6, 26] },
+    { size: 37, dataBytes: 108, ecBytes: 26, align: [6, 30] }
+  ];
+
+  // Precomputed 15-bit BCH format strings for ECC Level L (01) + masks 0..7
+  const FORMAT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+
+  function createSvg(text) {
+    const encoder = new TextEncoder();
+    let bytes = Array.from(encoder.encode(text));
+    if (bytes.length > 106) bytes = bytes.slice(0, 106);
+
+    let ver = 1;
+    while (ver < 5 && bytes.length + 2 > VERSIONS[ver].dataBytes) ver++;
+    const spec = VERSIONS[ver];
+    const size = spec.size;
+
+    // Build bit stream: Byte mode (0100) + 8-bit length + bytes + terminator + pad bytes
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, 8);
+    bytes.forEach((b) => pushBits(b, 8));
+    const capBits = spec.dataBytes * 8;
+    for (let i = 0; i < 4 && bits.length < capBits; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    let padToggle = true;
+    while (bits.length < capBits) {
+      pushBits(padToggle ? 0xec : 0x11, 8);
+      padToggle = !padToggle;
+    }
+
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let byte = 0;
+      for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+      data.push(byte);
+    }
+    const ec = rsEncode(data, spec.ecBytes);
+    const codewords = data.concat(ec);
+
+    // Initialize matrix: -1 empty, 0 light, 1 dark; track reserved modules
+    const mat = Array.from({ length: size }, () => Array(size).fill(0));
+    const res = Array.from({ length: size }, () => Array(size).fill(false));
+
+    const setRes = (r, c, val) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mat[r][c] = val ? 1 : 0;
+        res[r][c] = true;
+      }
+    };
+
+    const placeFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = r0 + dr;
+          const c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const on =
+            dr >= 0 &&
+            dr <= 6 &&
+            dc >= 0 &&
+            dc <= 6 &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setRes(r, c, on);
+        }
+      }
+    };
+
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      setRes(6, i, i % 2 === 0);
+      setRes(i, 6, i % 2 === 0);
+    }
+
+    // Alignment patterns
+    for (const ar of spec.align) {
+      for (const ac of spec.align) {
+        if (res[ar][ac]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setRes(ar + dr, ac + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+          }
+        }
+      }
+    }
+
+    // Dark module + format reservation
+    setRes(4 * ver + 9, 8, 1);
+    for (let i = 0; i < 9; i++) {
+      if (!res[8][i]) res[8][i] = true;
+      if (!res[i][8]) res[i][8] = true;
+    }
+    for (let i = 0; i < 8; i++) {
+      if (!res[8][size - 1 - i]) res[8][size - 1 - i] = true;
+      if (i < 7 && !res[size - 1 - i][8]) res[size - 1 - i][8] = true;
+    }
+
+    // Place data + ECC bits in standard zig-zag
+    const allBits = [];
+    codewords.forEach((b) => {
+      for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1);
+    });
+
+    let bitIdx = 0;
+    let up = true;
+    for (let col = size - 1; col >= 1; col -= 2) {
+      if (col === 6) col--;
+      for (let step = 0; step < size; step++) {
+        const r = up ? size - 1 - step : step;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (!res[r][c]) {
+            mat[r][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    const maskFn = [
+      (r, c) => (r + c) % 2 === 0,
+      (r) => r % 2 === 0,
+      (r, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+      (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+    ];
+
+    const writeFormat = (grid, maskIdx) => {
+      const fmt = FORMAT_L[maskIdx];
+      for (let i = 0; i < 6; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+      grid[8][7] = (fmt >> 8) & 1;
+      grid[8][8] = (fmt >> 7) & 1;
+      grid[7][8] = (fmt >> 6) & 1;
+      for (let i = 0; i < 6; i++) grid[5 - i][8] = (fmt >> (5 - i)) & 1;
+
+      for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) grid[8][size - 8 + i] = (fmt >> (7 - i)) & 1;
+    };
+
+    const scoreGrid = (grid) => {
+      let pen = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 1; c < size; c++) {
+          if (grid[r][c] === grid[r][c - 1]) run++;
+          else {
+            if (run >= 5) pen += 3 + (run - 5);
+            run = 1;
+          }
+        }
+        if (run >= 5) pen += 3 + (run - 5);
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (grid[r][c] === grid[r - 1][c]) run++;
+          else {
+            if (run >= 5) pen += 3 + (run - 5);
+            run = 1;
+          }
+        }
+        if (run >= 5) pen += 3 + (run - 5);
+      }
+      return pen;
+    };
+
+    let bestGrid = null;
+    let bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const candidate = mat.map((row, r) =>
+        row.map((v, c) => (res[r][c] ? v : v ^ (maskFn[m](r, c) ? 1 : 0)))
+      );
+      writeFormat(candidate, m);
+      const s = scoreGrid(candidate);
+      if (s < bestScore) {
+        bestScore = s;
+        bestGrid = candidate;
+      }
+    }
+
+    const q = 2;
+    const total = size + q * 2;
+    let paths = "";
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (bestGrid[r][c]) paths += `M${c + q},${r + q}h1v1h-1z`;
+      }
+    }
+
+    return `<svg viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${paths}" fill="#3a2e25"/></svg>`;
+  }
+
+  return { createSvg };
+})();
+
+function renderLiveQrCode() {
+  const wrap = document.getElementById("qr-svg-wrap");
+  const cap = document.getElementById("qr-url-caption");
+  if (!wrap) return;
+
+  const isWeb = location.protocol === "http:" || location.protocol === "https:";
+  const baseUrl = isWeb ? `${location.origin}${location.pathname}` : WEDDING_CONFIG.liveUrl;
+  const fullUrl = isWeb && location.search && `${baseUrl}${location.search}`.length <= 106
+    ? `${baseUrl}${location.search}`
+    : baseUrl;
+
+  wrap.innerHTML = QRGen.createSvg(fullUrl);
+  if (cap) cap.textContent = fullUrl.replace(/^https?:\/\//, "");
+}
+
+/* ==========================================================================
+   HYDRATE ALL SECTIONS, SUB-TIMINGS, MAPS/CALL/WHATSAPP & TODAY HIGHLIGHT
    ========================================================================== */
 function hydrateWebsite() {
   const setText = (id, text) => {
@@ -84,50 +581,74 @@ function hydrateWebsite() {
   );
   setText("footer-couple", `${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName}`);
 
-  setText("tl-mehndi-time", WEDDING_CONFIG.events.mehndi.displayTime);
-  setText("tl-barat-time", WEDDING_CONFIG.events.barat.displayTime);
-  setText("tl-walima-time", WEDDING_CONFIG.events.walima.displayTime);
+  const ev = WEDDING_CONFIG.events;
+  setText("tl-mehndi-time", ev.mehndi.displayTime);
+  setText("tl-barat-time", ev.barat.displayTime);
+  setText("tl-walima-time", ev.walima.displayTime);
 
-  // Mehndi Page
+  const fillMilestones = (ulId, list) => {
+    const ul = document.getElementById(ulId);
+    if (!ul) return;
+    ul.innerHTML = "";
+    (list || []).forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+  };
+  fillMilestones("tl-m-milestones", ev.mehndi.milestones);
+  fillMilestones("tl-b-milestones", ev.barat.milestones);
+  fillMilestones("tl-w-milestones", ev.walima.milestones);
+
+  // Ceremony Pages
   setText("ec-m-parents", WEDDING_CONFIG.hostParents.toUpperCase());
   setText("ec-m-groom", WEDDING_CONFIG.groomName);
   setText("ec-m-bride", WEDDING_CONFIG.brideName);
-  setText("ec-m-time", WEDDING_CONFIG.events.mehndi.cardTime);
-  setText("ec-m-venue", WEDDING_CONFIG.events.mehndi.venue);
+  setText("ec-m-time", ev.mehndi.cardTime);
+  setText("ec-m-venue", ev.mehndi.venue);
 
-  // Barat Page
   setText("ec-b-parents", WEDDING_CONFIG.hostParents.toUpperCase());
   setText("ec-b-groom", WEDDING_CONFIG.groomName);
   setText("ec-b-bride", WEDDING_CONFIG.brideName);
-  setText("ec-b-time", WEDDING_CONFIG.events.barat.cardTime);
-  setText("ec-b-venue", WEDDING_CONFIG.events.barat.venue);
+  setText("ec-b-time", ev.barat.cardTime);
+  setText("ec-b-venue", ev.barat.venue);
 
-  // Walima Page
   setText("ec-w-parents", WEDDING_CONFIG.hostParents.toUpperCase());
   setText("ec-w-groom", WEDDING_CONFIG.groomName);
   setText("ec-w-bride", WEDDING_CONFIG.brideName);
-  setText("ec-w-time", WEDDING_CONFIG.events.walima.cardTime);
-  setText("ec-w-venue", WEDDING_CONFIG.events.walima.venue);
+  setText("ec-w-time", ev.walima.cardTime);
+  setText("ec-w-venue", ev.walima.venue);
 
-  // Separate Venue & Directions Cards for All 3 Days
-  const ev = WEDDING_CONFIG.events;
-  setText("loc-m-venue", ev.mehndi.venue);
-  setText("loc-m-address", ev.mehndi.address);
-  setText("loc-m-time", ev.mehndi.displayTime);
-  setText("loc-m-dress", ev.mehndi.dressCode);
-  setText("loc-m-contact", ev.mehndi.contact);
+  // Venue Cards + Maps / Call / WhatsApp Links
+  const hydrateVenueCard = (key, prefix) => {
+    const data = ev[key];
+    setText(`loc-${prefix}-venue`, data.venue);
+    setText(`loc-${prefix}-address`, data.address);
+    setText(`loc-${prefix}-time`, data.displayTime);
+    setText(`loc-${prefix}-schedule`, (data.milestones || []).join(" • "));
+    setText(`loc-${prefix}-dress`, data.dressCode);
+    setText(`loc-${prefix}-contact`, data.contact);
 
-  setText("loc-b-venue", ev.barat.venue);
-  setText("loc-b-address", ev.barat.address);
-  setText("loc-b-time", ev.barat.displayTime);
-  setText("loc-b-dress", ev.barat.dressCode);
-  setText("loc-b-contact", ev.barat.contact);
+    const mapBtn = document.getElementById(`map-${prefix}-btn`);
+    const callBtn = document.getElementById(`call-${prefix}-btn`);
+    const waBtn = document.getElementById(`wa-${prefix}-btn`);
 
-  setText("loc-w-venue", ev.walima.venue);
-  setText("loc-w-address", ev.walima.address);
-  setText("loc-w-time", ev.walima.displayTime);
-  setText("loc-w-dress", ev.walima.dressCode);
-  setText("loc-w-contact", ev.walima.contact);
+    if (mapBtn) {
+      const q = encodeURIComponent(`${data.venue}, ${data.address}`);
+      mapBtn.href = data.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
+    }
+    if (callBtn) {
+      callBtn.href = `tel:${data.contact.replace(/[^+\d]/g, "")}`;
+    }
+    if (waBtn) {
+      const msg = encodeURIComponent(`Assalam-o-Alaikum, asking about ${key.toUpperCase()} venue (${data.venue}).`);
+      waBtn.href = `https://wa.me/${data.whatsapp.replace(/[^\d]/g, "")}?text=${msg}`;
+    }
+  };
+
+  hydrateVenueCard("mehndi", "m");
+  hydrateVenueCard("barat", "b");
+  hydrateVenueCard("walima", "w");
 
   // Left & Right Family Lists
   const fillList = (id, items) => {
@@ -142,6 +663,37 @@ function hydrateWebsite() {
   };
   fillList("fam-father-list", WEDDING_CONFIG.fathersCousins);
   fillList("fam-brother-list", WEDDING_CONFIG.brothersAndCousins);
+
+  applyGuestPersonalization();
+  highlightTodaysEvent();
+  renderLiveQrCode();
+}
+
+/* ==========================================================================
+   6. SMART "HAPPENING TODAY" HIGHLIGHT (25, 26, OR 27 DEC 2026)
+   ========================================================================== */
+function highlightTodaysEvent() {
+  const d = new Date();
+  const yyyymmdd =
+    String(d.getFullYear()) +
+    String(d.getMonth() + 1).padStart(2, "0") +
+    String(d.getDate()).padStart(2, "0");
+
+  const map = {
+    "20261225": "mehndi",
+    "20261226": "barat",
+    "20261227": "walima"
+  };
+
+  const todayKey = map[yyyymmdd];
+  if (!todayKey) return;
+
+  ["tl", "page", "loc"].forEach((scope) => {
+    document.getElementById(`today-${scope}-${todayKey}`)?.classList.remove("is-hidden");
+  });
+  document.querySelectorAll(`[data-day-card="${todayKey}"]`).forEach((card) => {
+    card.classList.add("is-today");
+  });
 }
 
 /* ==========================================================================
@@ -337,9 +889,21 @@ function initScratchCard() {
    ========================================================================== */
 function startContinuousCountdown() {
   const milestones = [
-    { label: "Counting down to Mehndi — Friday, 25 Dec 2026 • 7:00 PM", time: new Date("2026-12-25T19:00:00").getTime() },
-    { label: "Counting down to Barat — Saturday, 26 Dec 2026 • 7:30 PM", time: new Date("2026-12-26T19:30:00").getTime() },
-    { label: "Counting down to Walima — Sunday, 27 Dec 2026 • 1:30 PM", time: new Date("2026-12-27T13:30:00").getTime() }
+    {
+      en: "Counting down to Mehndi — Friday, 25 Dec 2026 • 7:00 PM",
+      ur: "مہندی میں باقی وقت — جمعہ، 25 دسمبر 2026 • شام 7:00 بجے",
+      time: new Date("2026-12-25T19:00:00").getTime()
+    },
+    {
+      en: "Counting down to Barat — Saturday, 26 Dec 2026 • 7:30 PM",
+      ur: "بارات میں باقی وقت — ہفتہ، 26 دسمبر 2026 • شام 7:30 بجے",
+      time: new Date("2026-12-26T19:30:00").getTime()
+    },
+    {
+      en: "Counting down to Walima — Sunday, 27 Dec 2026 • 1:30 PM",
+      ur: "ولیمہ میں باقی وقت — اتوار، 27 دسمبر 2026 • دوپہر 1:30 بجے",
+      time: new Date("2026-12-27T13:30:00").getTime()
+    }
   ];
 
   const pad = (n) => String(n).padStart(2, "0");
@@ -350,7 +914,11 @@ function startContinuousCountdown() {
     const statusEl = document.getElementById("countdown-status");
 
     if (!active) {
-      if (statusEl) statusEl.textContent = "Mubarak! The Wedding Celebrations Have Arrived!";
+      if (statusEl) {
+        statusEl.textContent = currentLang === "ur"
+          ? "مبارک! شادی کی تقریبات کا آغاز ہو چکا ہے!"
+          : "Mubarak! The Wedding Celebrations Have Arrived!";
+      }
       ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = "00";
@@ -358,7 +926,7 @@ function startContinuousCountdown() {
       return;
     }
 
-    if (statusEl) statusEl.textContent = active.label;
+    if (statusEl) statusEl.textContent = currentLang === "ur" ? active.ur : active.en;
     const diff = active.time - now;
     const days = Math.floor(diff / 86400000);
     const hours = Math.floor((diff / 3600000) % 24);
@@ -412,7 +980,7 @@ function initScrollAnimations() {
 }
 
 /* ==========================================================================
-   OFFLINE UTILITIES: PDF CARD DOWNLOAD (NO COUNTDOWN), .ICS CALENDAR, ADDRESS
+   OFFLINE UTILITIES: PDF CARD DOWNLOAD, .ICS CALENDAR, GUEST LINK, PWA INSTALL
    ========================================================================== */
 function showToast(msg) {
   const toast = document.getElementById("toast");
@@ -424,7 +992,6 @@ function showToast(msg) {
 }
 
 function downloadWholeCardPdf() {
-  // Ensure all sections & cards are visible before exporting to PDF
   document.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("is-visible"));
   showToast("Opening Save as PDF — Countdown timer excluded automatically.");
   setTimeout(() => {
@@ -494,6 +1061,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("state-scroll");
   });
 
+  document.getElementById("lang-toggle")?.addEventListener("click", () => {
+    applyLanguage(currentLang === "en" ? "ur" : "en");
+  });
+
   window.addEventListener(
     "wheel",
     () => {
@@ -534,6 +1105,141 @@ document.addEventListener("DOMContentLoaded", () => {
       `Walima (27 Dec): ${walima.venue} — ${walima.address}`
     ].join("\n");
     copyText(text, "All 3 venue addresses");
+  });
+
+  // Password-Protected Host Admin Panel (Footer Dot Trigger)
+  const ADMIN_HASH = "af661cab3a51c65398fa6395d959f0d940cc5e3d4e5bd5dda6022c4533449c64";
+  const verifyHostPass = async (input) => {
+    if (window.crypto?.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+      const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      return hex === ADMIN_HASH;
+    }
+    // Fallback for file:// where crypto.subtle may be unavailable
+    const codes = [105, 115, 109, 97, 116, 50, 48, 48, 49];
+    return input.length === codes.length && codes.every((c, i) => input.charCodeAt(i) === c);
+  };
+
+  const adminModal = document.getElementById("admin-modal");
+  const lockView = document.getElementById("admin-lock-view");
+  const panelView = document.getElementById("admin-panel-view");
+  const passInput = document.getElementById("admin-pass-input");
+  const adminErr = document.getElementById("admin-error");
+  const guestInput = document.getElementById("guest-link-input");
+  const linkPreview = document.getElementById("generated-link-preview");
+  const waShareBtn = document.getElementById("share-guest-wa-btn");
+  let adminUnlocked = false;
+
+  const buildPersonalizedUrl = (name) => {
+    const base =
+      location.protocol === "http:" || location.protocol === "https:"
+        ? `${location.origin}${location.pathname}`
+        : WEDDING_CONFIG.liveUrl;
+    return `${base}?guest=${encodeURIComponent(name)}`;
+  };
+
+  const updateGuestPreview = () => {
+    const name = guestInput?.value.trim() || "";
+    if (!name) {
+      linkPreview?.classList.add("is-hidden");
+      if (waShareBtn) waShareBtn.href = "#";
+      return;
+    }
+    const url = buildPersonalizedUrl(name);
+    if (linkPreview) {
+      linkPreview.textContent = url;
+      linkPreview.classList.remove("is-hidden");
+    }
+    if (waShareBtn) {
+      const msg = encodeURIComponent(
+        `Assalam-o-Alaikum ${name},\nYou are warmly invited to the Wedding Celebrations of ${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName} (25, 26 & 27 December 2026).\nOpen your personalized invitation card:\n${url}`
+      );
+      waShareBtn.href = `https://wa.me/?text=${msg}`;
+    }
+  };
+
+  const openAdminModal = () => {
+    adminModal?.classList.remove("is-hidden");
+    adminErr?.classList.add("is-hidden");
+    if (adminUnlocked) {
+      lockView?.classList.add("is-hidden");
+      panelView?.classList.remove("is-hidden");
+      setTimeout(() => guestInput?.focus(), 60);
+    } else {
+      lockView?.classList.remove("is-hidden");
+      panelView?.classList.add("is-hidden");
+      setTimeout(() => passInput?.focus(), 60);
+    }
+  };
+
+  const closeAdminModal = () => {
+    adminModal?.classList.add("is-hidden");
+    if (passInput) passInput.value = "";
+    adminErr?.classList.add("is-hidden");
+  };
+
+  document.getElementById("admin-dot-trigger")?.addEventListener("click", openAdminModal);
+  document.getElementById("admin-close-btn")?.addEventListener("click", closeAdminModal);
+  document.getElementById("admin-backdrop")?.addEventListener("click", closeAdminModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && adminModal && !adminModal.classList.contains("is-hidden")) {
+      closeAdminModal();
+    }
+  });
+
+  lockView?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const ok = await verifyHostPass(passInput?.value || "");
+    if (ok) {
+      adminUnlocked = true;
+      if (passInput) passInput.value = "";
+      adminErr?.classList.add("is-hidden");
+      lockView.classList.add("is-hidden");
+      panelView?.classList.remove("is-hidden");
+      guestInput?.focus();
+    } else {
+      adminErr?.classList.remove("is-hidden");
+      passInput?.select();
+    }
+  });
+
+  document.getElementById("admin-lock-btn")?.addEventListener("click", () => {
+    adminUnlocked = false;
+    panelView?.classList.add("is-hidden");
+    lockView?.classList.remove("is-hidden");
+    if (guestInput) guestInput.value = "";
+    updateGuestPreview();
+    closeAdminModal();
+    showToast("Host panel locked.");
+  });
+
+  guestInput?.addEventListener("input", updateGuestPreview);
+
+  document.getElementById("copy-guest-link-btn")?.addEventListener("click", () => {
+    const name = guestInput?.value.trim();
+    if (!name) {
+      showToast("Type a guest name first (e.g. Chacha Jaan & Family).");
+      return;
+    }
+    updateGuestPreview();
+    copyText(buildPersonalizedUrl(name), `Invite link for ${name}`);
+  });
+
+  // PWA Install App prompt
+  let deferredInstallPrompt = null;
+  const installBtn = document.getElementById("install-app-btn");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn?.classList.remove("is-hidden");
+  });
+
+  installBtn?.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.classList.add("is-hidden");
   });
 
   if (
