@@ -162,6 +162,24 @@ body:not(.state-envelope) .envelope-stage {
   animation: slowSpin 16s linear infinite;
 }
 
+.env-top-guest {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 6px 18px rgba(70, 50, 30, 0.14);
+}
+
+.envelope-wrap.is-opening .env-top-guest {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
 .envelope-wrap.is-opening .envelope-burst {
   opacity: 1;
   transform: scale(1.7);

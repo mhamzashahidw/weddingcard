@@ -1,4 +1,4 @@
-const CACHE_NAME = "wedding-card-dec2026-v9";
+const CACHE_NAME = "wedding-card-dec2026-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const ASSETS = [
   "./script.js",
   "./manifest.json",
   "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
   "./hero-terrace.jpg",
   "./mehndi-card.jpg",
   "./barat-card.jpg",
@@ -14,7 +16,9 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(ASSETS.map((url) => cache.add(url)))
+    )
   );
   self.skipWaiting();
 });
@@ -32,20 +36,36 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-First: always fetch latest updates when online, fall back to cache when offline
+// Fast Network-First (2.5s timeout) with ignoreSearch offline fallback for installed PWA
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
+
+  const networkWithTimeout = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), 2500);
     fetch(event.request)
-      .then((response) => {
-        if (response && response.status === 200 && response.type === "basic") {
-          const clone = response.clone();
+      .then((res) => {
+        clearTimeout(timer);
+        if (res && res.status === 200 && res.type === "basic") {
+          const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
-        return response;
+        resolve(res);
       })
-      .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
-      )
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+  });
+
+  event.respondWith(
+    networkWithTimeout.catch(() =>
+      caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+        if (cached) return cached;
+        if (event.request.mode === "navigate") {
+          return caches.match("./index.html") || caches.match("./");
+        }
+        return Response.error();
+      })
+    )
   );
 });

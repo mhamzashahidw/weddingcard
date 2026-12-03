@@ -261,7 +261,8 @@ function getGuestInfo() {
   const params = new URLSearchParams(window.location.search);
   const raw = params.get("guest");
   const name = raw ? raw.trim().slice(0, 60) : "";
-  const isFamily = params.get("family") === "1";
+  const fam = params.get("family");
+  const isFamily = fam === "1" || fam === "true";
   return { name, isFamily };
 }
 
@@ -1051,8 +1052,14 @@ function downloadOfflineCalendar() {
 }
 
 /* ==========================================================================
-   INITIALIZATION
+   INITIALIZATION & EARLY PWA INSTALL CAPTURE
    ========================================================================== */
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   hydrateWebsite();
   initScratchCard();
@@ -1162,7 +1169,7 @@ document.addEventListener("DOMContentLoaded", () => {
       isFamilyInviteSelected() && !/\bfamily\b/i.test(name) ? `${name} & Your Family` : name;
 
     if (linkPreview) {
-      linkPreview.textContent = url;
+      linkPreview.textContent = `Greeting: "Dear ${displayRecipient}," • Link: ${url}`;
       linkPreview.classList.remove("is-hidden");
     }
     if (waShareBtn) {
@@ -1234,29 +1241,56 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("copy-guest-link-btn")?.addEventListener("click", () => {
     const name = guestInput?.value.trim();
     if (!name) {
-      showToast("Type a guest name first (e.g. Chacha Jaan & Family).");
+      showToast("Type a guest name first (e.g. Hamza).");
       return;
     }
+    const label =
+      isFamilyInviteSelected() && !/\bfamily\b/i.test(name) ? `${name} & Your Family` : name;
     updateGuestPreview();
-    copyText(buildPersonalizedUrl(name), `Invite link for ${name}`);
+    copyText(buildPersonalizedUrl(name), `Invite link for ${label}`);
   });
 
-  // PWA Install App prompt
-  let deferredInstallPrompt = null;
-  const installBtn = document.getElementById("install-app-btn");
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    installBtn?.classList.remove("is-hidden");
-  });
+  // PWA Install App prompt (works on Android, iOS guide, and Laptop)
+  const installBtns = [
+    document.getElementById("install-app-btn"),
+    document.getElementById("install-app-btn-bottom")
+  ].filter(Boolean);
 
-  installBtn?.addEventListener("click", async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
+  const isStandalone =
+    window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true;
+
+  if (isStandalone) {
+    installBtns.forEach((b) => b.classList.add("is-hidden"));
+  }
+
+  window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
-    installBtn.classList.add("is-hidden");
+    installBtns.forEach((b) => b.classList.add("is-hidden"));
+    showToast("Wedding Card App installed! Works offline anytime.");
   });
+
+  const handleInstallClick = async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice?.outcome === "accepted") {
+        deferredInstallPrompt = null;
+      }
+      return;
+    }
+
+    const ua = navigator.userAgent || "";
+    const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    if (isIos) {
+      showToast("On iPhone/iPad: tap Share (↑) → 'Add to Home Screen'.");
+    } else if (location.protocol === "file:") {
+      showToast("Open the live https:// link once to install the offline app.");
+    } else {
+      showToast("Tap your browser menu (⋮ or ⋯) → 'Install app' or 'Add to Home screen'.");
+    }
+  };
+
+  installBtns.forEach((btn) => btn.addEventListener("click", handleInstallClick));
 
   if (
     "serviceWorker" in navigator &&

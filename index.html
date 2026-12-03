@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fbf8f4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Wedding Card" />
   <title>Wedding Invitation — 25, 26 &amp; 27 December 2026</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" href="icon-192.png" type="image/png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="state-envelope">
@@ -70,6 +74,7 @@
     </div>
 
     <div class="envelope-wrap" id="envelope-wrap">
+      <p id="env-guest-pill" class="guest-pill env-top-guest is-hidden"></p>
       <div class="envelope-burst" aria-hidden="true">
         <div class="burst-core"></div>
         <div class="burst-rays"></div>
@@ -80,7 +85,6 @@
         <div class="pocket-fold-left"></div>
         <div class="pocket-fold-right"></div>
         <div class="pocket-fold-bottom">
-          <p id="env-guest-pill" class="guest-pill is-hidden"></p>
           <p class="env-invited-text" data-i18n="envInvited">YOU ARE INVITED</p>
           <p class="env-date-sub" data-i18n="envDateSub">25 • 26 • 27 DECEMBER 2026</p>
         </div>
@@ -151,7 +155,7 @@
       <button id="lang-toggle" class="mini-pill" type="button" title="Switch English / Urdu">
         اردو / EN
       </button>
-      <button id="install-app-btn" class="mini-pill is-hidden" type="button" title="Install offline app">
+      <button id="install-app-btn" class="mini-pill" type="button" title="Install offline app">
         ⊕ Install App
       </button>
       <button id="download-pdf-top" class="mini-pill mini-pill-gold" type="button" title="Download whole card as PDF">
@@ -542,6 +546,9 @@
         <div class="utility-actions no-print">
           <button id="download-pdf-btn" class="btn-primary-gold" type="button" data-i18n="downloadPdfBtn">
             ⤓ Download Whole Card (PDF)
+          </button>
+          <button id="install-app-btn-bottom" class="btn-outline-gold" type="button">
+            ⊕ Install Offline App
           </button>
           <button id="download-ics-btn" class="btn-outline-gold" type="button" data-i18n="saveCalendarBtn">
             Save Dates to Calendar (.ics)
