@@ -585,7 +585,12 @@
         <h3>Personalize Guest Link</h3>
         <p class="admin-sub">Type a guest or family name to generate a custom link showing their name on the envelope &amp; welcome card.</p>
 
-        <input id="guest-link-input" type="text" placeholder="e.g. Chacha Jaan &amp; Family" />
+        <input id="guest-link-input" type="text" placeholder="e.g. Hamza" />
+        <label class="admin-field-label" for="guest-type-select">Invitation Type</label>
+        <select id="guest-type-select" class="admin-select">
+          <option value="family">With Family (e.g. Hamza &amp; Your Family)</option>
+          <option value="single">Individual Only (e.g. Hamza)</option>
+        </select>
         <p id="generated-link-preview" class="generated-link-preview is-hidden"></p>
 
         <div class="admin-actions">

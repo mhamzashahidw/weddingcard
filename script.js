@@ -257,19 +257,21 @@ function applyLanguage(lang) {
 /* ==========================================================================
    1. GUEST PERSONALIZATION (?guest=Chacha+Jaan)
    ========================================================================== */
-function getGuestName() {
+function getGuestInfo() {
   const params = new URLSearchParams(window.location.search);
   const raw = params.get("guest");
-  return raw ? raw.trim().slice(0, 60) : "";
+  const name = raw ? raw.trim().slice(0, 60) : "";
+  const isFamily = params.get("family") === "1";
+  return { name, isFamily };
 }
 
 function applyGuestPersonalization() {
-  const guest = getGuestName();
+  const { name, isFamily } = getGuestInfo();
   const envPill = document.getElementById("env-guest-pill");
   const heroPill = document.getElementById("hero-guest-pill");
   const welcomeLine = document.getElementById("welcome-guest-line");
 
-  if (!guest) {
+  if (!name) {
     envPill?.classList.add("is-hidden");
     heroPill?.classList.add("is-hidden");
     welcomeLine?.classList.add("is-hidden");
@@ -277,16 +279,22 @@ function applyGuestPersonalization() {
   }
 
   const isUr = currentLang === "ur";
+  const alreadyHasFamily = /\bfamily\b/i.test(name);
+  const displayEn = isFamily && !alreadyHasFamily ? `${name} & Your Family` : name;
+  const displayUr = isFamily && !alreadyHasFamily ? `${name} اور آپ کے اہلِ خانہ` : name;
+
   if (envPill) {
-    envPill.textContent = isUr ? `بنام: ${guest}` : `Warmly Inviting: ${guest}`;
+    envPill.textContent = isUr ? `بنام: ${displayUr}` : `Warmly Inviting: ${displayEn}`;
     envPill.classList.remove("is-hidden");
   }
   if (heroPill) {
-    heroPill.textContent = isUr ? `معزز مہمان: ${guest}` : `Honored Guest: ${guest}`;
+    heroPill.textContent = isUr
+      ? `${isFamily ? "معزز مہمانان" : "معزز مہمان"}: ${displayUr}`
+      : `${isFamily ? "Honored Guests" : "Honored Guest"}: ${displayEn}`;
     heroPill.classList.remove("is-hidden");
   }
   if (welcomeLine) {
-    welcomeLine.textContent = isUr ? `محترم ${guest}،` : `Dear ${guest},`;
+    welcomeLine.textContent = isUr ? `محترم ${displayUr}،` : `Dear ${displayEn},`;
     welcomeLine.classList.remove("is-hidden");
   }
 }
@@ -1126,16 +1134,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const passInput = document.getElementById("admin-pass-input");
   const adminErr = document.getElementById("admin-error");
   const guestInput = document.getElementById("guest-link-input");
+  const guestTypeSelect = document.getElementById("guest-type-select");
   const linkPreview = document.getElementById("generated-link-preview");
   const waShareBtn = document.getElementById("share-guest-wa-btn");
   let adminUnlocked = false;
+
+  const isFamilyInviteSelected = () => (guestTypeSelect?.value || "family") === "family";
 
   const buildPersonalizedUrl = (name) => {
     const base =
       location.protocol === "http:" || location.protocol === "https:"
         ? `${location.origin}${location.pathname}`
         : WEDDING_CONFIG.liveUrl;
-    return `${base}?guest=${encodeURIComponent(name)}`;
+    const familySuffix = isFamilyInviteSelected() ? "&family=1" : "";
+    return `${base}?guest=${encodeURIComponent(name)}${familySuffix}`;
   };
 
   const updateGuestPreview = () => {
@@ -1146,13 +1158,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     const url = buildPersonalizedUrl(name);
+    const displayRecipient =
+      isFamilyInviteSelected() && !/\bfamily\b/i.test(name) ? `${name} & Your Family` : name;
+
     if (linkPreview) {
       linkPreview.textContent = url;
       linkPreview.classList.remove("is-hidden");
     }
     if (waShareBtn) {
       const msg = encodeURIComponent(
-        `Assalam-o-Alaikum ${name},\nYou are warmly invited to the Wedding Celebrations of ${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName} (25, 26 & 27 December 2026).\nOpen your personalized invitation card:\n${url}`
+        `Assalam-o-Alaikum ${displayRecipient},\nYou are warmly invited to the Wedding Celebrations of ${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName} (25, 26 & 27 December 2026).\nOpen your personalized invitation card:\n${url}`
       );
       waShareBtn.href = `https://wa.me/?text=${msg}`;
     }
@@ -1214,6 +1229,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   guestInput?.addEventListener("input", updateGuestPreview);
+  guestTypeSelect?.addEventListener("change", updateGuestPreview);
 
   document.getElementById("copy-guest-link-btn")?.addEventListener("click", () => {
     const name = guestInput?.value.trim();
