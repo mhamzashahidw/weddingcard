@@ -1096,9 +1096,18 @@ body:not(.state-envelope) .floating-controls {
 
 .ec-couple-name {
   font-family: var(--font-script);
-  font-size: clamp(0.95rem, 4.6cqi, 1.58rem);
+  font-size: clamp(0.92rem, 4.4cqi, 1.52rem);
   color: #36281d;
-  line-height: 1.05;
+  line-height: 1.04;
+}
+
+.ec-bride-lineage {
+  font-family: var(--font-sans);
+  font-size: clamp(0.36rem, 1.4cqi, 0.52rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #6d5c4c;
+  margin-top: -0.2cqi;
 }
 
 .ec-date-block {
@@ -1170,8 +1179,7 @@ body:not(.state-envelope) .floating-controls {
 
 .fam-head { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #efe4d6; }
 .fam-orn { color: var(--gold); font-size: 1.15rem; }
-.fam-head h3 { font-size: clamp(1.02rem, 2.4vw, 1.42rem); color: var(--ink); margin-top: 4px; }
-.fam-head p { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); margin-top: 4px; }
+.fam-head .fam-sub-bold { font-family: var(--font-sans); font-size: clamp(0.86rem, 1.9vw, 1.08rem); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); margin-top: 6px; }
 
 .fam-list { list-style: none; display: grid; gap: 8px; }
 .fam-list li {
@@ -1762,7 +1770,8 @@ body.lang-ur .ecard-overlay {
   .ec-req { font-size: 5.2pt !important; }
   .ec-event-title { font-size: 18pt !important; margin: 1mm 0 0.5mm !important; }
   .ec-of, .ec-with { font-size: 5pt !important; }
-  .ec-couple-name { font-size: 16.5pt !important; }
+  .ec-couple-name { font-size: 15.5pt !important; }
+  .ec-bride-lineage { font-size: 5.2pt !important; margin-top: -0.4mm !important; }
   .ec-date-block { margin-top: 1.8mm !important; gap: 0.6mm !important; }
   .ec-year { font-size: 6.2pt !important; }
   .ec-date-row { font-size: 6pt !important; gap: 3mm !important; }

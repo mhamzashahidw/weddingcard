@@ -4,75 +4,84 @@
 const WEDDING_CONFIG = {
   // Set your live Cloudflare Pages link here once deployed (auto-detected when online!)
   liveUrl: "https://mubeen-weds-ismat.mhamzashahid61.workers.dev/",
-  hostParents: "Mr. & Mrs. [Father's Name]",
-  groomName: "[Groom Name]",
-  brideName: "[Bride Name]",
-  groomParentsLine: "Mr. & Mrs. [Father's Name]",
-  brideParentsLine: "Mr. & Mrs. [Bride's Father Name]",
+  hostParents: "Mr. & Mrs. Mian Zafar",
+  groomName: "Mian Mubeen",
+  brideName: "D/o Mian Zafar",
+  groomParentsLine: "Mr. & Mrs. Mian Naseem",
+  brideParentsLine: "Mr. & Mrs. Mian Zafar",
 
   events: {
     mehndi: {
-      date: "20261225",
+      date: "20261226",
       startTime: "190000",
       endTime: "230000",
       displayTime: "7:00 PM Onwards",
       cardTime: "AT 7:00 PM",
       milestones: ["7:00 PM Guest Arrival", "8:00 PM Rasm-e-Heena", "9:00 PM Dinner"],
-      venue: "[Mehndi Lawn / Residence]",
-      address: "[Mehndi Street / Sector, City Name]",
+      venue: "Home",
+      address: "Charwa",
       mapUrl: "", // Optional exact Google Maps link; if empty, auto-searches venue + address
       dressCode: "Yellow & Green",
-      contact: "+92 300 0000000",
-      whatsapp: "923000000000"
+      contact: "+92 326 0592881",
+      contactLabel: "Ahmed Raza",
+      contact2: "+92 300 7496939",
+      contact2Label: "Mian Zafar",
+      whatsapp: "923260592881",
+      whatsapp2: "923007496939"
     },
     barat: {
-      date: "20261226",
-      startTime: "193000",
-      endTime: "233000",
-      displayTime: "Reception 7:30 PM • Dinner 8:30 PM",
-      cardTime: "AT 7:30 PM",
-      milestones: ["7:30 PM Istiqbal-e-Barat", "8:00 PM Nikah", "8:30 PM Dinner", "10:30 PM Rukhsati"],
-      venue: "[Royal Grand Marquee]",
-      address: "[Main Boulevard, Phase / Area, City Name]",
+      date: "20261227",
+      startTime: "140000",
+      endTime: "180000",
+      displayTime: "2:00 PM Onwards",
+      cardTime: "AT 2:00 PM",
+      milestones: ["2:00 PM Istiqbal-e-Barat", "2:30 PM Nikah", "3:00 PM Dinner", "5:00 PM Rukhsati"],
+      venue: "Rahat Marriage Hall",
+      address: "Charwa (Charwa Road)",
       mapUrl: "",
       dressCode: "Traditional Formal",
-      contact: "+92 300 0000000",
-      whatsapp: "923000000000"
+      contact: "+92 326 0592881",
+      contactLabel: "Ahmed Raza",
+      contact2: "+92 300 7496939",
+      contact2Label: "Mian Zafar",
+      whatsapp: "923260592881",
+      whatsapp2: "923007496939"
     },
     walima: {
-      date: "20261227",
-      startTime: "133000",
-      endTime: "173000",
-      displayTime: "1:30 PM Onwards",
-      cardTime: "AT 1:30 PM",
-      milestones: ["1:30 PM Guest Arrival", "2:15 PM Sunnat-e-Walima Feast", "4:00 PM Duas & Farewell"],
-      venue: "[Royal Banquet Hall]",
-      address: "[Canal Road / Banquet Avenue, City Name]",
+      date: "20261228",
+      startTime: "140000",
+      endTime: "180000",
+      displayTime: "2:00 PM Onwards",
+      cardTime: "AT 2:00 PM",
+      milestones: ["2:00 PM Guest Arrival", "2:45 PM Sunnat-e-Walima Feast", "4:30 PM Duas & Farewell"],
+      venue: "Khan Marquee",
+      address: "Mandi Throo",
       mapUrl: "",
       dressCode: "Pastel / Formal Suit",
-      contact: "+92 321 0000000",
-      whatsapp: "923210000000"
+      contact: "+92 326 0592881",
+      contactLabel: "Ahmed Raza",
+      contact2: "+92 300 7496939",
+      contact2Label: "Mian Zafar",
+      whatsapp: "923260592881",
+      whatsapp2: "923007496939"
     }
   },
 
-  // LEFT COLUMN: Father & Father's Cousins / Elders
+  // LEFT COLUMN
   fathersCousins: [
-    "[Father's Name]",
-    "[Uncle / Father's Cousin 1]",
-    "[Uncle / Father's Cousin 2]",
-    "[Uncle / Father's Cousin 3]",
-    "[Uncle / Father's Cousin 4]",
-    "[Uncle / Father's Cousin 5]"
+    "Mr & Mrs Master Riaz",
+    "Mr & Mrs Mian Zafar",
+    "Mr & Mrs Nadeem Akhtar"
   ],
 
-  // RIGHT COLUMN: Brothers & Cousins
+  // RIGHT COLUMN
   brothersAndCousins: [
-    "[Brother 1 Name]",
-    "[Brother 2 Name]",
-    "[Cousin 1 Name]",
-    "[Cousin 2 Name]",
-    "[Cousin 3 Name]",
-    "[Cousin 4 Name]"
+    "Mr & Mrs Sarfraz Ahmed Raza",
+    "Mr & Mrs Gulzar Ahmed Raza",
+    "Mr & Mrs Eng. Mudassar Riaz",
+    "Mr & Mrs Dilshad Ahmed Raza",
+    "Mr & Mrs Rizwan Ali",
+    "Ahmed Raza"
   ]
 };
 
@@ -82,10 +91,10 @@ const WEDDING_CONFIG = {
 const I18N = {
   en: {
     envInvited: "YOU ARE INVITED",
-    envDateSub: "25 • 26 • 27 DECEMBER 2026",
+    envDateSub: "26 • 27 • 28 DECEMBER 2026",
     tapOpen: "Tap<br/>to<br/>Open",
     heroEyebrow: "WITH THE BLESSINGS OF OUR ELDERS & FAMILIES",
-    heroDates: "25 MEHNDI • 26 BARAT • 27 WALIMA • DECEMBER 2026",
+    heroDates: "26 MEHNDI • 27 BARAT • 28 WALIMA • DECEMBER 2026",
     exploreBtn: "EXPLORE",
     downloadPdfShort: "⤓ Download Card (PDF)",
     replayBtn: "↻ Replay",
@@ -94,9 +103,9 @@ const I18N = {
     welcomeTitle: "Wedding Celebration",
     welcomeOf: "of",
     welcomeCopy: "As they begin their journey together in faith, love, and harmony, we humbly request your gracious presence and heartfelt prayers across three joyful days.",
-    sumMehndi: "25 Dec • Mehndi",
-    sumBarat: "26 Dec • Barat",
-    sumWalima: "27 Dec • Walima",
+    sumMehndi: "26 Dec • Mehndi",
+    sumBarat: "27 Dec • Barat",
+    sumWalima: "28 Dec • Walima",
     giftAwaits: "A GIFT AWAITS",
     scratchTitle: "Scratch to Reveal",
     saveDatesTag: "SAVE THE DATES",
@@ -112,22 +121,22 @@ const I18N = {
     timelineEyebrow: "THREE DAYS OF CELEBRATION",
     timelineTitle: "Program Timeline",
     happeningToday: "✦ HAPPENING TODAY",
-    mehndiPill: "FRIDAY • 25 DEC 2026",
+    mehndiPill: "SATURDAY • 26 DEC 2026",
     mehndiTitle: "Mehndi Celebration",
     gotoMehndi: "Go to Mehndi Page →",
-    baratPill: "SATURDAY • 26 DEC 2026",
+    baratPill: "SUNDAY • 27 DEC 2026",
     baratTitle: "Barat & Nikah",
     gotoBarat: "Go to Barat Page →",
-    walimaPill: "SUNDAY • 27 DEC 2026",
+    walimaPill: "MONDAY • 28 DEC 2026",
     walimaTitle: "Walima Reception",
     gotoWalima: "Go to Walima Page →",
-    dayOneEyebrow: "DAY ONE • FRIDAY, 25 DECEMBER 2026",
+    dayOneEyebrow: "DAY ONE • SATURDAY, 26 DECEMBER 2026",
     mehndiPageTitle: "Mehndi Ceremony",
     mehndiSub: "Colors, Joy & Rasm-e-Heena",
-    dayTwoEyebrow: "DAY TWO • SATURDAY, 26 DECEMBER 2026",
+    dayTwoEyebrow: "DAY TWO • SUNDAY, 27 DECEMBER 2026",
     baratPageTitle: "Barat & Nikah",
     baratSub: "Sacred Union, Dinner & Rukhsati",
-    dayThreeEyebrow: "DAY THREE • SUNDAY, 27 DECEMBER 2026",
+    dayThreeEyebrow: "DAY THREE • MONDAY, 28 DECEMBER 2026",
     walimaPageTitle: "Walima Reception",
     walimaSub: "Sunnat-e-Walima & Warm Hospitality",
     familyEyebrow: "WITH BEST COMPLIMENTS & WARM REGARDS",
@@ -139,9 +148,9 @@ const I18N = {
     familyClosing: "& All Respected Relatives, Elders & Friends",
     locationsEyebrow: "LOCATIONS & SAVE THE DATES",
     locationsTitle: "Venues & Directions",
-    mehndiVenueBadge: "25 DEC 2026 • MEHNDI",
-    baratVenueBadge: "26 DEC 2026 • BARAT",
-    walimaVenueBadge: "27 DEC 2026 • WALIMA",
+    mehndiVenueBadge: "26 DEC 2026 • MEHNDI",
+    baratVenueBadge: "27 DEC 2026 • BARAT",
+    walimaVenueBadge: "28 DEC 2026 • WALIMA",
     lblTime: "Time:",
     lblSchedule: "Schedule:",
     lblDress: "Dress Code:",
@@ -153,14 +162,14 @@ const I18N = {
     saveCalendarBtn: "Save Dates to Calendar (.ics)",
     copyAllVenuesBtn: "Copy All 3 Venues",
     footerPrefix: "With Love & Prayers —",
-    footerDates: "25, 26 & 27 December 2026"
+    footerDates: "26, 27 & 28 December 2026"
   },
   ur: {
     envInvited: "آپ کو پُرخلوص دعوت دی جاتی ہے",
-    envDateSub: "25 • 26 • 27 دسمبر 2026",
+    envDateSub: "26 • 27 • 28 دسمبر 2026",
     tapOpen: "کھولنے<br/>کے لیے<br/>ٹیپ کریں",
     heroEyebrow: "بزرگوں کی دعاؤں اور خاندان کی نیک تمناؤں کے ساتھ",
-    heroDates: "25 مہندی • 26 بارات • 27 ولیمہ • دسمبر 2026",
+    heroDates: "26 مہندی • 27 بارات • 28 ولیمہ • دسمبر 2026",
     exploreBtn: "دعوت نامہ دیکھیں",
     downloadPdfShort: "⤓ کارڈ ڈاؤن لوڈ (PDF)",
     replayBtn: "↻ دوبارہ دیکھیں",
@@ -169,9 +178,9 @@ const I18N = {
     welcomeTitle: "تقریبِ شادی",
     welcomeOf: "بموقع",
     welcomeCopy: "ہم آپ کی باوقار شرکت اور دعاؤں کی پُرخلوص درخواست کرتے ہیں تاکہ ان تینوں بابرکت دنوں کی خوشیاں آپ کی آمد سے دوبالا ہو جائیں۔",
-    sumMehndi: "25 دسمبر • مہندی",
-    sumBarat: "26 دسمبر • بارات",
-    sumWalima: "27 دسمبر • ولیمہ",
+    sumMehndi: "26 دسمبر • مہندی",
+    sumBarat: "27 دسمبر • بارات",
+    sumWalima: "28 دسمبر • ولیمہ",
     giftAwaits: "ایک خاص تحفہ",
     scratchTitle: "تاریخ دیکھنے کے لیے کھرچیں",
     saveDatesTag: "تاریخیں محفوظ کریں",
@@ -187,22 +196,22 @@ const I18N = {
     timelineEyebrow: "تین روزہ تقریبات",
     timelineTitle: "پروگرام کا شیڈول",
     happeningToday: "✦ آج کی تقریب",
-    mehndiPill: "جمعہ • 25 دسمبر 2026",
+    mehndiPill: "ہفتہ • 26 دسمبر 2026",
     mehndiTitle: "تقریبِ مہندی",
     gotoMehndi: "مہندی صفحہ دیکھیں ←",
-    baratPill: "ہفتہ • 26 دسمبر 2026",
+    baratPill: "اتوار • 27 دسمبر 2026",
     baratTitle: "بارات و نکاح",
     gotoBarat: "بارات صفحہ دیکھیں ←",
-    walimaPill: "اتوار • 27 دسمبر 2026",
+    walimaPill: "پیر • 28 دسمبر 2026",
     walimaTitle: "دعوتِ ولیمہ",
     gotoWalima: "ولیمہ صفحہ دیکھیں ←",
-    dayOneEyebrow: "پہلا دن • جمعہ، 25 دسمبر 2026",
+    dayOneEyebrow: "پہلا دن • ہفتہ، 26 دسمبر 2026",
     mehndiPageTitle: "تقریبِ مہندی",
     mehndiSub: "رنگ، خوشیاں اور رسمِ حنا",
-    dayTwoEyebrow: "دوسرا دن • ہفتہ، 26 دسمبر 2026",
+    dayTwoEyebrow: "دوسرا دن • اتوار، 27 دسمبر 2026",
     baratPageTitle: "بارات و نکاح",
     baratSub: "نکاح، ضیافت اور رخصتی",
-    dayThreeEyebrow: "تیسرا دن • اتوار، 27 دسمبر 2026",
+    dayThreeEyebrow: "تیسرا دن • پیر، 28 دسمبر 2026",
     walimaPageTitle: "دعوتِ ولیمہ",
     walimaSub: "سنتِ ولیمہ اور پُرخلوص میزبانی",
     familyEyebrow: "نیک تمناؤں اور احترام کے ساتھ",
@@ -214,9 +223,9 @@ const I18N = {
     familyClosing: "اور تمام معزز رشتہ دار، بزرگ و احباب",
     locationsEyebrow: "مقامات اور تاریخیں",
     locationsTitle: "مقامات اور راستے",
-    mehndiVenueBadge: "25 دسمبر 2026 • مہندی",
-    baratVenueBadge: "26 دسمبر 2026 • بارات",
-    walimaVenueBadge: "27 دسمبر 2026 • ولیمہ",
+    mehndiVenueBadge: "26 دسمبر 2026 • مہندی",
+    baratVenueBadge: "27 دسمبر 2026 • بارات",
+    walimaVenueBadge: "28 دسمبر 2026 • ولیمہ",
     lblTime: "وقت:",
     lblSchedule: "ترتیب:",
     lblDress: "لباس:",
@@ -228,7 +237,7 @@ const I18N = {
     saveCalendarBtn: "کیلنڈر میں محفوظ کریں (.ics)",
     copyAllVenuesBtn: "تینوں پتے کاپی کریں",
     footerPrefix: "دعاؤں اور محبتوں کے ساتھ —",
-    footerDates: "25، 26 اور 27 دسمبر 2026"
+    footerDates: "26، 27 اور 28 دسمبر 2026"
   }
 };
 
@@ -586,9 +595,9 @@ function hydrateWebsite() {
   setText("w-bride", WEDDING_CONFIG.brideName);
   setText(
     "w-parents",
-    `Beloved Son of ${WEDDING_CONFIG.groomParentsLine}  |  Daughter of ${WEDDING_CONFIG.brideParentsLine}`
+    `Beloved Daughter of ${WEDDING_CONFIG.brideParentsLine}  |  Beloved Son of ${WEDDING_CONFIG.groomParentsLine}`
   );
-  setText("footer-couple", `${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName}`);
+  setText("footer-couple", `${WEDDING_CONFIG.brideName} & ${WEDDING_CONFIG.groomName}`);
 
   const ev = WEDDING_CONFIG.events;
   setText("tl-mehndi-time", ev.mehndi.displayTime);
@@ -628,7 +637,7 @@ function hydrateWebsite() {
   setText("ec-w-time", ev.walima.cardTime);
   setText("ec-w-venue", ev.walima.venue);
 
-  // Venue Cards + Maps / Call / WhatsApp Links
+  // Venue Cards + Maps / Call (1 & 2) / WhatsApp (1 & 2) Links
   const hydrateVenueCard = (key, prefix) => {
     const data = ev[key];
     setText(`loc-${prefix}-venue`, data.venue);
@@ -636,11 +645,17 @@ function hydrateWebsite() {
     setText(`loc-${prefix}-time`, data.displayTime);
     setText(`loc-${prefix}-schedule`, (data.milestones || []).join(" • "));
     setText(`loc-${prefix}-dress`, data.dressCode);
-    setText(`loc-${prefix}-contact`, data.contact);
+    const c1Text = data.contactLabel ? `${data.contactLabel} (${data.contact})` : data.contact;
+    const c2Text = data.contact2
+      ? (data.contact2Label ? `${data.contact2Label} (${data.contact2})` : data.contact2)
+      : "";
+    setText(`loc-${prefix}-contact`, c2Text ? `${c1Text} • ${c2Text}` : c1Text);
 
     const mapBtn = document.getElementById(`map-${prefix}-btn`);
     const callBtn = document.getElementById(`call-${prefix}-btn`);
     const waBtn = document.getElementById(`wa-${prefix}-btn`);
+    const call2Btn = document.getElementById(`call2-${prefix}-btn`);
+    const wa2Btn = document.getElementById(`wa2-${prefix}-btn`);
 
     if (mapBtn) {
       const q = encodeURIComponent(`${data.venue}, ${data.address}`);
@@ -652,6 +667,13 @@ function hydrateWebsite() {
     if (waBtn) {
       const msg = encodeURIComponent(`Assalam-o-Alaikum, asking about ${key.toUpperCase()} venue (${data.venue}).`);
       waBtn.href = `https://wa.me/${data.whatsapp.replace(/[^\d]/g, "")}?text=${msg}`;
+    }
+    if (call2Btn && data.contact2) {
+      call2Btn.href = `tel:${data.contact2.replace(/[^+\d]/g, "")}`;
+    }
+    if (wa2Btn && data.whatsapp2) {
+      const msg = encodeURIComponent(`Assalam-o-Alaikum, asking about ${key.toUpperCase()} venue (${data.venue}).`);
+      wa2Btn.href = `https://wa.me/${data.whatsapp2.replace(/[^\d]/g, "")}?text=${msg}`;
     }
   };
 
@@ -679,7 +701,7 @@ function hydrateWebsite() {
 }
 
 /* ==========================================================================
-   6. SMART "HAPPENING TODAY" HIGHLIGHT (25, 26, OR 27 DEC 2026)
+   6. SMART "HAPPENING TODAY" HIGHLIGHT (26, 27, OR 28 DEC 2026)
    ========================================================================== */
 function highlightTodaysEvent() {
   const d = new Date();
@@ -689,9 +711,9 @@ function highlightTodaysEvent() {
     String(d.getDate()).padStart(2, "0");
 
   const map = {
-    "20261225": "mehndi",
-    "20261226": "barat",
-    "20261227": "walima"
+    "20261226": "mehndi",
+    "20261227": "barat",
+    "20261228": "walima"
   };
 
   const todayKey = map[yyyymmdd];
@@ -855,7 +877,7 @@ function initScratchCard() {
     ctx.textAlign = "center";
     ctx.fillText("Scratch to Reveal", canvas.width / 2, canvas.height / 2 - 4);
     ctx.font = "600 11px sans-serif";
-    ctx.fillText("25 • 26 • 27 DEC 2026", canvas.width / 2, canvas.height / 2 + 22);
+    ctx.fillText("26 • 27 • 28 DEC 2026", canvas.width / 2, canvas.height / 2 + 22);
   };
 
   paintFoil();
@@ -899,19 +921,19 @@ function initScratchCard() {
 function startContinuousCountdown() {
   const milestones = [
     {
-      en: "Counting down to Mehndi — Friday, 25 Dec 2026 • 7:00 PM",
-      ur: "مہندی میں باقی وقت — جمعہ، 25 دسمبر 2026 • شام 7:00 بجے",
-      time: new Date("2026-12-25T19:00:00").getTime()
+      en: "Counting down to Mehndi — Saturday, 26 Dec 2026 • 7:00 PM",
+      ur: "مہندی میں باقی وقت — ہفتہ، 26 دسمبر 2026 • شام 7:00 بجے",
+      time: new Date("2026-12-26T19:00:00").getTime()
     },
     {
-      en: "Counting down to Barat — Saturday, 26 Dec 2026 • 7:30 PM",
-      ur: "بارات میں باقی وقت — ہفتہ، 26 دسمبر 2026 • شام 7:30 بجے",
-      time: new Date("2026-12-26T19:30:00").getTime()
+      en: "Counting down to Barat — Sunday, 27 Dec 2026 • 2:00 PM",
+      ur: "بارات میں باقی وقت — اتوار، 27 دسمبر 2026 • دوپہر 2:00 بجے",
+      time: new Date("2026-12-27T14:00:00").getTime()
     },
     {
-      en: "Counting down to Walima — Sunday, 27 Dec 2026 • 1:30 PM",
-      ur: "ولیمہ میں باقی وقت — اتوار، 27 دسمبر 2026 • دوپہر 1:30 بجے",
-      time: new Date("2026-12-27T13:30:00").getTime()
+      en: "Counting down to Walima — Monday, 28 Dec 2026 • 2:00 PM",
+      ur: "ولیمہ میں باقی وقت — پیر، 28 دسمبر 2026 • دوپہر 2:00 بجے",
+      time: new Date("2026-12-28T14:00:00").getTime()
     }
   ];
 
@@ -991,13 +1013,13 @@ function initScrollAnimations() {
 /* ==========================================================================
    OFFLINE UTILITIES: PDF CARD DOWNLOAD, .ICS CALENDAR, GUEST LINK, PWA INSTALL
    ========================================================================== */
-function showToast(msg) {
+function showToast(msg, durationMs = 2600) {
   const toast = document.getElementById("toast");
   if (!toast) return;
   toast.textContent = msg;
   toast.classList.add("show");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+  showToast._t = setTimeout(() => toast.classList.remove("show"), durationMs);
 }
 
 function downloadWholeCardPdf() {
@@ -1010,27 +1032,27 @@ function downloadWholeCardPdf() {
 
 function downloadOfflineCalendar() {
   const { mehndi, barat, walima } = WEDDING_CONFIG.events;
-  const couple = `${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName}`;
+  const couple = `${WEDDING_CONFIG.brideName} & ${WEDDING_CONFIG.groomName}`;
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Wedding Card//Offline//EN",
     "BEGIN:VEVENT",
-    "UID:mehndi-20261225@weddingcard",
+    "UID:mehndi-20261226@weddingcard",
     `DTSTART:${mehndi.date}T${mehndi.startTime}`,
     `DTEND:${mehndi.date}T${mehndi.endTime}`,
     `SUMMARY:Mehndi Celebration — ${couple}`,
     `LOCATION:${mehndi.venue}, ${mehndi.address}`,
     "END:VEVENT",
     "BEGIN:VEVENT",
-    "UID:barat-20261226@weddingcard",
+    "UID:barat-20261227@weddingcard",
     `DTSTART:${barat.date}T${barat.startTime}`,
     `DTEND:${barat.date}T${barat.endTime}`,
     `SUMMARY:Barat & Nikah — ${couple}`,
     `LOCATION:${barat.venue}, ${barat.address}`,
     "END:VEVENT",
     "BEGIN:VEVENT",
-    "UID:walima-20261227@weddingcard",
+    "UID:walima-20261228@weddingcard",
     `DTSTART:${walima.date}T${walima.startTime}`,
     `DTEND:${walima.date}T${walima.endTime}`,
     `SUMMARY:Walima Reception — ${couple}`,
@@ -1043,12 +1065,12 @@ function downloadOfflineCalendar() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "Wedding-25-26-27-Dec-2026.ics";
+  a.download = "Wedding-26-27-28-Dec-2026.ics";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast("Saved 25, 26 & 27 Dec 2026 to your calendar!");
+  showToast("Saved 26, 27 & 28 Dec 2026 to your calendar!");
 }
 
 /* ==========================================================================
@@ -1115,9 +1137,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("copy-address-btn")?.addEventListener("click", () => {
     const { mehndi, barat, walima } = WEDDING_CONFIG.events;
     const text = [
-      `Mehndi (25 Dec): ${mehndi.venue} — ${mehndi.address}`,
-      `Barat (26 Dec): ${barat.venue} — ${barat.address}`,
-      `Walima (27 Dec): ${walima.venue} — ${walima.address}`
+      `Mehndi (26 Dec): ${mehndi.venue} — ${mehndi.address}`,
+      `Barat (27 Dec): ${barat.venue} — ${barat.address}`,
+      `Walima (28 Dec): ${walima.venue} — ${walima.address}`
     ].join("\n");
     copyText(text, "All 3 venue addresses");
   });
@@ -1174,7 +1196,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (waShareBtn) {
       const msg = encodeURIComponent(
-        `Assalam-o-Alaikum ${displayRecipient},\nYou are warmly invited to the Wedding Celebrations of ${WEDDING_CONFIG.groomName} & ${WEDDING_CONFIG.brideName} (25, 26 & 27 December 2026).\nOpen your personalized invitation card:\n${url}`
+        `Assalam-o-Alaikum ${displayRecipient},\nMr. & Mrs. Mian Zafar warmly invite you to the Wedding Celebrations of their beloved daughter (${WEDDING_CONFIG.brideName}) with ${WEDDING_CONFIG.groomName} (26, 27 & 28 December 2026).\nOpen your personalized invitation card:\n${url}`
       );
       waShareBtn.href = `https://wa.me/?text=${msg}`;
     }
@@ -1281,12 +1303,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const ua = navigator.userAgent || "";
     const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-    if (isIos) {
-      showToast("On iPhone/iPad: tap Share (↑) → 'Add to Home Screen'.");
-    } else if (location.protocol === "file:") {
-      showToast("Open the live https:// link once to install the offline app.");
+    const isInAppBrowser = /\bwv\b|WhatsApp|FBAN|FBAV|Instagram|Line\//i.test(ua);
+
+    if (location.protocol === "file:") {
+      showToast("Open your live https:// link once to install the offline app.", 5000);
+    } else if (isInAppBrowser) {
+      showToast("Open in Chrome or Safari first (tap ⋮ → Open in Browser), then tap Install App.", 6000);
+    } else if (isIos) {
+      showToast("On iPhone/iPad: tap Share (↑) at bottom → 'Add to Home Screen'.", 6000);
     } else {
-      showToast("Tap your browser menu (⋮ or ⋯) → 'Install app' or 'Add to Home screen'.");
+      showToast("Use the Install icon in the address bar (⊕) or browser menu (⋮) → 'Install app'. (If already installed, uninstall old copy first.)", 6500);
     }
   };
 

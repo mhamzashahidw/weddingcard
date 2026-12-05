@@ -1,4 +1,4 @@
-const CACHE_NAME = "wedding-card-dec2026-v11";
+const CACHE_NAME = "wedding-card-dec2026-v22";
 const ASSETS = [
   "./",
   "./index.html",
